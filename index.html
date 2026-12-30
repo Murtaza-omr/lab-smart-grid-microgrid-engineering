@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 63 — مختبر هندسة الشبكات الذكية والشبكات المصغّرة | المطور مرتضى</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2334d399' stroke-width='7'/%3E%3Cpath d='M54 22 L36 54 h14 L44 80 L68 44 H52 Z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<meta property="og:title" content="LAB 63 — Smart Grid &amp; Microgrid Engineering Lab">
+<meta property="og:description" content="Bilingual interactive smart grid and microgrid engineering university lab by Developer Mortada. Educational only.">
+<meta name="description" content="Smart Grid and Microgrid Engineering Lab — LAB 63 by Developer Mortada. Bilingual interactive university lab: 24-hour load profile, rule-based microgrid dispatch with PV, wind, battery, diesel and grid limits, demand response peak shaving, frequency droop and inertia estimates, feeder hosting capacity and voltage rise, SAIDI/SAIFI/CAIDI reliability indices, microgrid economics, strict hourly CSV import. Educational only — not grid design, protection settings or interconnection approval; simplified models labelled.">
+<style>
+:root{color-scheme:dark;--bg:#050b1d;--panel:rgba(13,30,64,.88);--panel2:rgba(10,24,52,.94);--ink:#e8f3ff;--mut:#a5c8ea;--em:#34d399;--sky:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--line:rgba(125,211,252,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#0d3a2e 0,transparent 60%),radial-gradient(900px 550px at 5% 0,#2a1650 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);z-index:0;transform:translate(-50%,-50%);left:50%;top:20%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 110px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#0b2a4a;color:#fff;padding:8px 14px;border-radius:10px;z-index:70}
+.skip:focus{top:8px}
+nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);position:sticky;top:8px;z-index:50;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;background:rgba(8,20,44,.9);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.navlinks{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+#langBtn{flex:0 0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:.92rem;white-space:nowrap}
+nav a:hover,nav a:focus{background:rgba(56,189,248,.18)}
+.btn{cursor:pointer;border:1px solid rgba(52,211,153,.55);color:#04160f;font-weight:700;border-radius:12px;padding:9px 16px;min-height:44px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 6s linear infinite;position:relative;overflow:hidden;font:inherit;white-space:nowrap}
+.btn.ghost{background:rgba(14,32,66,.92);color:var(--ink);border-color:var(--line)}
+.btn{transition:filter .15s ease,transform .15s ease,opacity .15s ease}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);filter:brightness(.95)}
+.btn:disabled{opacity:.45;cursor:not-allowed;animation:none}
+.chip{transition:background .15s ease,transform .15s ease,border-color .15s ease}
+.chip:hover{border-color:var(--em);background:rgba(20,50,90,.95)}
+.chip:active{transform:translateY(1px)}
+.sab-fab:hover{filter:brightness(1.1)}
+.sab-close:hover{border-color:var(--em);background:rgba(56,189,248,.15)}
+.card h2:hover .ic{transform:scale(1.15) rotate(-4deg)}
+.ic{transition:transform .2s ease}
+label.f input:hover:not(:disabled),label.f select:hover:not(:disabled),textarea:hover{border-color:rgba(125,211,252,.7)}
+label.f input:disabled,label.f select:disabled{opacity:.45;cursor:not-allowed;background:#0a1830}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+tbody tr:nth-child(even){background:rgba(56,189,248,.05)}
+tbody tr:hover{background:rgba(52,211,153,.12)}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;border-radius:8px}
+footer a:hover{background:rgba(56,189,248,.15)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes flow{to{background-position:240% 0}}
+.hero{margin-top:16px}
+.mz-scene{height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 78% 22%,#134e4a,#123a5e 45%,#07122b 78%);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;margin:18px 0 6px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 8px}
+.credit{font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 2px;color:var(--sky);font-size:.88rem;background:rgba(14,32,66,.7)}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(80,55,5,.35);border-radius:14px;padding:12px 16px;margin:14px 0}
+.card{scroll-margin-top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:22px 0;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 8s linear infinite}
+.card h2{margin:0 0 6px;font-size:1.45rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:34px;height:34px;flex:0 0 34px;color:var(--em);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.note{color:var(--mut);margin:4px 0 14px}
+.eq{background:rgba(6,18,40,.85);border:1px dashed rgba(125,211,252,.45);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem;overflow-x:auto}
+.eq code{color:var(--sky);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+label.f{display:block;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px}
+label.f span{display:block;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+label.f input,label.f select{width:100%;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px}
+label.f input[type=checkbox]{width:26px;height:26px;min-height:26px;accent-color:var(--em)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
+.out{background:linear-gradient(160deg,rgba(6,40,34,.9),rgba(10,24,52,.95));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px 14px}
+.out .k{color:var(--mut);font-size:.9rem}
+.out .v{font-size:1.5rem;font-weight:800;color:var(--em);direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere}
+.out .u{color:var(--sky);font-size:.9rem;font-weight:600}
+.err{display:none;border:1px solid rgba(239,68,68,.6);background:rgba(80,10,10,.35);border-radius:12px;padding:10px 14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.err.show{display:block}
+.status{margin-top:12px;color:var(--sky);font-weight:600;overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:240% 100%;animation:flow 6s linear infinite}
+.kpi .k{color:var(--mut);font-size:.88rem;min-height:2.6em}
+.kpi .v{font-size:1.5rem;font-weight:800;background:linear-gradient(100deg,var(--em),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere}
+.kpi .u{color:var(--mut);font-size:.85rem}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.28)}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:16px}
+.chartbox{background:var(--panel2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px}
+.chartbox h3{margin:0 0 8px;font-size:1rem}
+.chartbox canvas{width:100%;height:220px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.log{background:rgba(4,12,28,.9);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:10px 14px;margin-top:14px;max-height:180px;overflow-y:auto;font-size:.9rem}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(125,211,252,.15)}
+.log div:last-child{border-bottom:none}
+.log time{color:var(--sky);direction:ltr;unicode-bidi:embed}
+.tblwrap{overflow-x:auto;margin-top:14px;border:1px solid rgba(125,211,252,.25);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:7px 10px;text-align:end;border-bottom:1px solid rgba(125,211,252,.15);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+th{color:var(--sky);background:rgba(10,24,52,.9);position:sticky;top:0}
+td:first-child,th:first-child{text-align:start}
+textarea{width:100%;min-height:150px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut)}
+footer a{color:var(--sky)}
+.sab-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:80;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 32px rgba(239,68,68,.45);animation:bob 3s ease-in-out infinite;padding:0}
+.sab-fab .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.sab-fab .eye.l{left:17px}.sab-fab .eye.r{right:17px}
+.sab-fab .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:3px;top:4px;transition:transform .08s linear}
+.sab-panel{position:fixed;bottom:96px;inset-inline-end:18px;z-index:81;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));background:rgba(8,20,44,.97);border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.sab-panel.open{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sab-head .ball{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);position:relative;flex:0 0 38px}
+.sab-head .ball i{position:absolute;top:13px;width:7px;height:10px;background:#fff;border-radius:50%}
+.sab-head .ball i:first-child{left:10px}.sab-head .ball i:last-child{right:10px}
+.sab-head h3{margin:0;font-size:1.05rem;flex:1}
+.sab-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sab-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.msg.bot{background:rgba(14,32,66,.95);border:1px solid rgba(125,211,252,.3);align-self:flex-start}
+.msg.user{background:linear-gradient(120deg,rgba(52,211,153,.3),rgba(125,211,252,.3));border:1px solid rgba(52,211,153,.45);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.chip{min-height:44px;cursor:pointer;border:1px solid var(--line);background:rgba(14,32,66,.9);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem}
+.sab-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sab-form input{flex:1;min-width:0;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
+@media (max-width:560px){.wrap{padding:10px 10px 110px}.card{padding:16px 14px}.mz-scene{height:230px}nav{top:4px}.sab-panel{inset-inline-end:12px;bottom:92px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll" aria-hidden="true"></div>
+<div id="mzGlow" aria-hidden="true"></div>
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<nav aria-label="LAB 63">
+<div class="navlinks">
+<a href="#dashboard" data-i18n="navDash">لوحة التحكم</a>
+<a href="#m1" data-i18n="nav1">الحمل</a>
+<a href="#m2" data-i18n="nav2">الإرسال</a>
+<a href="#m3" data-i18n="nav3">الاستجابة للطلب</a>
+<a href="#m4" data-i18n="nav4">التردد</a>
+<a href="#m5" data-i18n="nav5">المغذّي</a>
+<a href="#m6" data-i18n="nav6">الموثوقية</a>
+<a href="#m7" data-i18n="nav7">الاقتصاد</a>
+<a href="#m8" data-i18n="nav8">CSV</a>
+</div>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</nav>
+
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" aria-label="مشهد شبكة ذكية متحرك: شمسي ورياح وبطارية وشبكة ومنازل تتبادل نبضات القدرة"></canvas></div>
+<h1 data-i18n="title">LAB 63 — مختبر هندسة الشبكات الذكية والشبكات المصغّرة</h1>
+<p class="sub" data-i18n="subtitle">مختبر جامعي تفاعلي: ملف حمل ٢٤ ساعة، إرسال شبكة مصغّرة بقواعد واضحة، استجابة للطلب، تردد وقصور ذاتي، سعة استضافة مغذٍّ، مؤشرات موثوقية، واقتصاد — كلها محسوبة حياً في متصفحك.</p>
+<p class="credit"><span data-i18n="credit">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<div>
+<span class="badge" data-i18n="badge1">حسابات حقيقية في المتصفح</span>
+<span class="badge" data-i18n="badge2">نماذج مبسّطة موسومة صراحة</span>
+<span class="badge" data-i18n="badge3">ملف افتراضي اصطناعي موسوم</span>
+<span class="badge" data-i18n="badge4">عربي RTL / English LTR</span>
+</div>
+<div class="warn" data-i18n="disclaimer">تعليمي فقط: هذا المختبر ليس تصميم شبكة، ولا إعدادات حماية، ولا موافقة ربط بالشبكة. الإرسال بقواعد تعليمية مبسّطة (ليس نظام إدارة طاقة EMS ولا تدفق قدرة أمثل OPF)، وتقديرات التردد والمغذّي تقريبات مبسّطة موثقة الحدود داخل كل قسم.</div>
+</header>
+
+<section class="card" id="dashboard" tabindex="-1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="dashTitle">لوحة التحكم الحية — ١٤ مؤشراً</span></h2>
+<p class="note"><span data-i18n="dashNote">كل مؤشر محسوب من مدخلاتك الحالية. مصدر ملف الحمل الحالي:</span> <strong id="sourceLabel">—</strong></p>
+<div class="kpis" id="kpiGrid"></div>
+<div class="charts">
+<div class="chartbox"><h3 data-i18n="chart1">الحمل مقابل التوليد المتجدد (kW)</h3><canvas id="chartProfile" role="img" aria-label="رسم الحمل والتوليد المتجدد على مدار ٢٤ ساعة"></canvas>
+<div class="legend"><span><i style="background:#fbbf24"></i><span data-i18n="lgLoad">الحمل</span></span><span><i style="background:#34d399"></i><span data-i18n="lgRen">شمسي + رياح</span></span><span><i style="background:#a78bfa"></i><span data-i18n="lgGrid">استيراد الشبكة</span></span></div></div>
+<div class="chartbox"><h3 data-i18n="chart2">حالة شحن البطارية SOC (%)</h3><canvas id="chartSoc" role="img" aria-label="رسم حالة شحن البطارية"></canvas>
+<div class="legend"><span><i style="background:#7dd3fc"></i>SOC</span></div></div>
+</div>
+<p class="status" id="chartSummary" aria-live="polite"></p>
+<div class="rowbtns">
+<button class="btn" id="expCsv" type="button" data-i18n="expCsv">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-i18n="expJson">تصدير JSON</button>
+<button class="btn ghost" id="expHourly" type="button" data-i18n="expHourly">تصدير الإرسال الساعي CSV</button>
+</div>
+<h3 data-i18n="logTitle">سجل الأحداث</h3>
+<div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<section class="card" id="m1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></svg><span data-i18n="m1Title">١ · ملف الحمل والتوليد — ٢٤ ساعة</span></h2>
+<p class="note" data-i18n="m1Note">الملف الافتراضي اصطناعي موسوم: حمل كل ساعة = القاعدة + (الذروة − القاعدة) × عامل شكل الساعة. بدّل الشكل أو القيم، أو استورد CSV صارماً في القسم ٨ ليحل محل الحمل (والمصدر يُوسم دائماً). عامل الحمل = المتوسط ÷ الذروة.</p>
+<div class="eq" tabindex="0"><code>load_h = base + (peak − base)·shape_h · E = Σ load_h·1h · LF = avg / peak</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inPeak">ذروة الحمل (kW)</span><input id="peakKw" type="number" step="any" value="850"></label>
+<label class="f"><span data-i18n="inBase">حمل القاعدة (kW)</span><input id="baseKw" type="number" step="any" value="300"></label>
+<label class="f"><span data-i18n="inShape">شكل الملف الاصطناعي</span><select id="shapePreset"><option value="residential" data-i18n="shapeRes">سكني (ذروة مسائية)</option><option value="commercial" data-i18n="shapeCom">تجاري (ذروة نهارية)</option><option value="industrial" data-i18n="shapeInd">صناعي (شبه ثابت)</option></select></label>
+</div>
+<div class="res" id="res1"></div><div class="err" id="err1" role="alert"></div>
+</section>
+
+<section class="card" id="m2">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span data-i18n="m2Title">٢ · إرسال الشبكة المصغّرة (قواعد تعليمية مبسّطة)</span></h2>
+<p class="note" data-i18n="m2Note">إرسال ساعي بقواعد أولوية معلنة — ليس EMS ولا تدفق قدرة أمثل (OPF) ولا محاكاة ديناميكية: المتجدد أولاً، فائضه يشحن البطارية ثم يُصدَّر ثم يُقلَّص؛ العجز تغطيه البطارية ثم الشبكة ثم الديزل، وما بقي طاقة غير ملبّاة. شكل الشمس جيبي اصطناعي موسوم (٠٦–١٨) وشكل الرياح جيبي حول معامل سعة تدخله.</p>
+<div class="eq" tabindex="0"><code>PV_h = P_pv·max(0,sin(π(h+0.5−6)/12))^1.35 · CF_wind,h = clamp(CF̄ + A·sin(2π(h−3)/24),0,1) · SOC += (η_ch·P_ch − P_dis/η_dis)·1h / E_bat</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inPv">قدرة الشمسي (kWp)</span><input id="pvKw" type="number" step="any" value="1100"></label>
+<label class="f"><span data-i18n="inWind">قدرة الرياح (kW)</span><input id="windKw" type="number" step="any" value="400"></label>
+<label class="f"><span data-i18n="inWindCf">معامل سعة الرياح المتوسط قبل القصّ (٠–١)</span><input id="windCfMean" type="number" step="any" value="0.32"></label>
+<label class="f"><span data-i18n="inWindAmp">سعة تذبذب الرياح (٠–١)</span><input id="windCfAmp" type="number" step="any" value="0.14"></label>
+<label class="f"><span data-i18n="inBattKwh">سعة البطارية (kWh)</span><input id="battKwh" type="number" step="any" value="1600"></label>
+<label class="f"><span data-i18n="inBattCh">قدرة الشحن (kW)</span><input id="battChKw" type="number" step="any" value="400"></label>
+<label class="f"><span data-i18n="inBattDis">قدرة التفريغ (kW)</span><input id="battDisKw" type="number" step="any" value="400"></label>
+<label class="f"><span data-i18n="inEffCh">كفاءة الشحن (%)</span><input id="effCh" type="number" step="any" value="95"></label>
+<label class="f"><span data-i18n="inEffDis">كفاءة التفريغ (%)</span><input id="effDis" type="number" step="any" value="95"></label>
+<label class="f"><span data-i18n="inSocMin">SOC الأدنى (%)</span><input id="socMin" type="number" step="any" value="10"></label>
+<label class="f"><span data-i18n="inSocMax">SOC الأعلى (%)</span><input id="socMax" type="number" step="any" value="95"></label>
+<label class="f"><span data-i18n="inSocInit">SOC الابتدائي (%)</span><input id="socInit" type="number" step="any" value="50"></label>
+<label class="f"><span data-i18n="inDiesel">قدرة الديزل الاحتياطي (kW)</span><input id="dieselKw" type="number" step="any" value="250"></label>
+<label class="f"><span data-i18n="inFuel">استهلاك الديزل (L/kWh)</span><input id="fuelPerKwh" type="number" step="any" value="0.27"></label>
+<label class="f"><span data-i18n="inCo2">عامل انبعاث الديزل (kgCO₂/L)</span><input id="co2PerL" type="number" step="any" value="2.68"></label>
+<label class="f"><span data-i18n="inGridImp">حد استيراد الشبكة (kW)</span><input id="gridImpKw" type="number" step="any" value="600"></label>
+<label class="f"><span data-i18n="inGridExp">حد تصدير الشبكة (kW)</span><input id="gridExpKw" type="number" step="any" value="200"></label>
+<label class="f"><span data-i18n="inIsland">وضع الجزيرة (بلا شبكة)</span><input id="islanded" type="checkbox"></label>
+</div>
+<div class="res" id="res2"></div><div class="err" id="err2" role="alert"></div>
+<div class="tblwrap" tabindex="0"><table id="hourlyTable"><thead><tr id="hourlyHead"></tr></thead><tbody id="hourlyBody"></tbody></table></div>
+</section>
+
+<section class="card" id="m3">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 18h4l3-10 4 7h5"/><path d="M4 21h16"/></svg><span data-i18n="m3Title">٣ · الاستجابة للطلب وحلاقة الذروة</span></h2>
+<p class="note" data-i18n="m3Note">يُنقل الجزء القابل للإزاحة من حمل نافذة الذروة بالتساوي إلى نافذة الوادي (الطاقة محفوظة تماماً؛ تحليل مستقل على ملف الحمل الحالي، لا يغيّر إرسال القسم ٢). التوفير = الذروة المحلوقة × تعريفة الطلب التي تدخلها.</p>
+<div class="eq" tabindex="0"><code>shifted = p·Σ_peak load_h · peak_after = max(load′) · saving_month = (peak_before − peak_after)·tariff</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inShift">الحمل القابل للإزاحة (%)</span><input id="shiftPct" type="number" step="any" value="12"></label>
+<label class="f"><span data-i18n="inPeakStart">بداية نافذة الذروة (ساعة ٠–٢٣)</span><input id="peakStart" type="number" step="1" value="18"></label>
+<label class="f"><span data-i18n="inPeakEnd">نهاية نافذة الذروة (ساعة ١–٢٤)</span><input id="peakEnd" type="number" step="1" value="21"></label>
+<label class="f"><span data-i18n="inValleyStart">بداية نافذة الوادي (ساعة ٠–٢٣)</span><input id="valleyStart" type="number" step="1" value="0"></label>
+<label class="f"><span data-i18n="inValleyEnd">نهاية نافذة الوادي (ساعة ١–٢٤)</span><input id="valleyEnd" type="number" step="1" value="5"></label>
+<label class="f"><span data-i18n="inDemandCharge">تعريفة الطلب ($/kW·شهر)</span><input id="demandCharge" type="number" step="any" value="12"></label>
+</div>
+<div class="res" id="res3"></div><div class="err" id="err3" role="alert"></div>
+</section>
+
+<section class="card" id="m4">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12c3-7 6-7 10 0s7 7 10 0"/></svg><span data-i18n="m4Title">٤ · انحدار التردد والقصور الذاتي (تقدير تعليمي مبسّط)</span></h2>
+<p class="note" data-i18n="m4Note">تقديرات مغلقة الصيغة موسومة مبسّطة — ليست محاكاة ديناميكية ولا شهادة استقرار: انحراف الحالة المستقرة من علاقة الانحدار، ومعدل تغير التردد الابتدائي RoCoF من معادلة التأرجح، والحضيض تقريب فجّ = الأكبر بين أثر تأخر الحاكم وانحراف الحالة المستقرة. لا تخميد حمل ولا تحكم ثانوي ولا حدود صمامات.</p>
+<div class="eq" tabindex="0"><code>Δf_ss = −R·f₀·ΔP/P_resp · RoCoF₀ = −f₀·ΔP/(2·H·S_base) · Δf_nadir ≈ −max(|RoCoF₀|·t_delay, |Δf_ss|)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inF0">التردد الاسمي f₀ (Hz)</span><input id="f0" type="number" step="any" value="50"></label>
+<label class="f"><span data-i18n="inDist">الاضطراب — فقد توليد (MW)</span><input id="distMw" type="number" step="any" value="8"></label>
+<label class="f"><span data-i18n="inH">ثابت القصور H (s)</span><input id="inertiaH" type="number" step="any" value="4"></label>
+<label class="f"><span data-i18n="inDroop">الانحدار R (%)</span><input id="droopPct" type="number" step="any" value="4"></label>
+<label class="f"><span data-i18n="inResp">القدرة المستجيبة للانحدار (MW)</span><input id="respMw" type="number" step="any" value="200"></label>
+<label class="f"><span data-i18n="inSysMva">قاعدة النظام S (MVA)</span><input id="sysMva" type="number" step="any" value="500"></label>
+<label class="f"><span data-i18n="inGovDelay">تأخر استجابة الحاكم (s)</span><input id="govDelay" type="number" step="any" value="2"></label>
+<label class="f"><span data-i18n="inFreqLimit">حد انحراف التردد المسموح (Hz)</span><input id="freqLimit" type="number" step="any" value="0.2"></label>
+</div>
+<div class="res" id="res4"></div><div class="err" id="err4" role="alert"></div>
+</section>
+
+<section class="card" id="m5">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 21L12 3l6 18M8.5 14h7M4 9h16"/></svg><span data-i18n="m5Title">٥ · سعة استضافة المغذّي وارتفاع الجهد (تقريب مبسّط)</span></h2>
+<p class="note" data-i18n="m5Note">تقريب خطي موسوم مبسّط لارتفاع الجهد عند حقن شمسي في نهاية مغذٍّ شعاعي — ليس تدفق قدرة ولا دراسة ربط: لا منظمات جهد ولا مكثفات ولا عدم توازن أطوار. الخسائر I²R مبسّطة بتيار الحقن وحده.</p>
+<div class="eq" tabindex="0"><code>ΔV ≈ (R_tot·P + X_tot·Q)/V_LL · Q = ±P·tan(acos pf) · I = P/(√3·V_LL·pf) · P_loss ≈ 3·I²·R_tot</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inFeederKv">جهد المغذّي خط-لخط (kV)</span><input id="feederKv" type="number" step="any" value="11"></label>
+<label class="f"><span data-i18n="inROhm">المقاومة R (Ω/km)</span><input id="rOhmKm" type="number" step="any" value="0.25"></label>
+<label class="f"><span data-i18n="inXOhm">المفاعلة X (Ω/km)</span><input id="xOhmKm" type="number" step="any" value="0.35"></label>
+<label class="f"><span data-i18n="inLength">طول المغذّي (km)</span><input id="lengthKm" type="number" step="any" value="3"></label>
+<label class="f"><span data-i18n="inPvInj">الحقن الشمسي عند النهاية (kW)</span><input id="pvInjKw" type="number" step="any" value="800"></label>
+<label class="f"><span data-i18n="inPf">معامل القدرة pf (٠–١)</span><input id="pf" type="number" step="any" value="0.95"></label>
+<label class="f"><span data-i18n="inQMode">القدرة غير الفعالة</span><select id="qMode"><option value="inject" data-i18n="qInject">حقن Q (يرفع الجهد)</option><option value="absorb" data-i18n="qAbsorb">امتصاص Q (يخفض الجهد)</option><option value="unity" data-i18n="qUnity">pf = 1 (Q = 0)</option></select></label>
+<label class="f"><span data-i18n="inVoltLimit">حد ارتفاع الجهد (%)</span><input id="voltLimitPct" type="number" step="any" value="3"></label>
+<label class="f"><span data-i18n="inAmpacity">سعة الموصل الحرارية (A)</span><input id="ampacity" type="number" step="any" value="200"></label>
+<label class="f"><span data-i18n="inFeederLoad">حمل المغذّي الحالي (kW)</span><input id="feederLoadKw" type="number" step="any" value="600"></label>
+</div>
+<div class="res" id="res5"></div><div class="err" id="err5" role="alert"></div>
+</section>
+
+<section class="card" id="m6">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="m6Title">٦ · مؤشرات الموثوقية SAIDI / SAIFI / CAIDI</span></h2>
+<p class="note" data-i18n="m6Note">من جدول أحداث انقطاع تدخله (يُفترض أنها أحداث سنة واحدة): SAIDI دقائق انقطاع لكل مشترك، SAIFI انقطاعات لكل مشترك، CAIDI = SAIDI/SAIFI مدة الاستعادة المتوسطة. الطاقة غير المورّدة ENS بمتوسط حمل المشترك الذي تدخله، والتوافر سنوي تقريبي.</p>
+<div class="eq" tabindex="0"><code>SAIDI = Σ(Nᵢ·rᵢ)/N_T · SAIFI = ΣNᵢ/N_T · CAIDI = SAIDI/SAIFI · ENS = Σ(Nᵢ·rᵢ)·kW_cust</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inTotalCust">إجمالي المشتركين المخدومين N_T</span><input id="totalCust" type="number" step="any" value="10000"></label>
+<label class="f"><span data-i18n="inKwCust">متوسط حمل المشترك (kW)</span><input id="kwPerCust" type="number" step="any" value="1.2"></label>
+<label class="f"><span data-i18n="ev1c">حدث ١ — مشتركون منقطعون</span><input id="evC1" type="number" step="any" value="1200"></label>
+<label class="f"><span data-i18n="ev1d">حدث ١ — المدة (h)</span><input id="evD1" type="number" step="any" value="1.5"></label>
+<label class="f"><span data-i18n="ev2c">حدث ٢ — مشتركون منقطعون</span><input id="evC2" type="number" step="any" value="450"></label>
+<label class="f"><span data-i18n="ev2d">حدث ٢ — المدة (h)</span><input id="evD2" type="number" step="any" value="0.8"></label>
+<label class="f"><span data-i18n="ev3c">حدث ٣ — مشتركون منقطعون</span><input id="evC3" type="number" step="any" value="3000"></label>
+<label class="f"><span data-i18n="ev3d">حدث ٣ — المدة (h)</span><input id="evD3" type="number" step="any" value="2.2"></label>
+<label class="f"><span data-i18n="ev4c">حدث ٤ — مشتركون منقطعون</span><input id="evC4" type="number" step="any" value="150"></label>
+<label class="f"><span data-i18n="ev4d">حدث ٤ — المدة (h)</span><input id="evD4" type="number" step="any" value="4"></label>
+</div>
+<div class="res" id="res6"></div><div class="err" id="err6" role="alert"></div>
+</section>
+
+<section class="card" id="m7">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.2 1-3.2 2.3 0 3.2 6.9 1.7 6.9 4.4 0 1.4-1.5 2.3-3.7 2.3-1.6 0-3-.6-3.8-1.7"/></svg><span data-i18n="m7Title">٧ · اقتصاد الشبكة المصغّرة (مبسّط موسوم)</span></h2>
+<p class="note" data-i18n="m7Note">اقتصاد مبسّط موسوم: يُعمَّم يوم الإرسال الحالي ×٣٦٥ (يوم واحد يمثل السنة — حدّ صريح)، قيمة الطاقة الملبّاة محلياً بسعر الشراء الذي تدخله، زائد إيراد التصدير وتوفير تعريفة الطلب، ناقص التشغيل والوقود. LCOE-lite يستبعد الضرائب والاستبدالات والتدهور والقيمة المتبقية والتمويل وسعر الكربون.</p>
+<div class="eq" tabindex="0"><code>CF = 365·(E_local·p + E_exp·p_exp − fuel_L·p_fuel) + DR_saving − OPEX · NPV = −CAPEX + CF·a(r,n) · LCOE-lite = (CAPEX·CRF + OPEX + fuel_cost + 365·(E_imp·p − E_exp·p_exp))/E_served,yr</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inCapex">الكلفة الرأسمالية CAPEX ($)</span><input id="capex" type="number" step="any" value="3400000"></label>
+<label class="f"><span data-i18n="inOpex">التشغيل والصيانة السنوي OPEX ($/yr)</span><input id="opex" type="number" step="any" value="45000"></label>
+<label class="f"><span data-i18n="inPrice">سعر شراء الكهرباء ($/kWh)</span><input id="priceKwh" type="number" step="any" value="0.16"></label>
+<label class="f"><span data-i18n="inExpPrice">سعر التصدير ($/kWh)</span><input id="exportPrice" type="number" step="any" value="0.05"></label>
+<label class="f"><span data-i18n="inDieselPrice">سعر الديزل ($/L)</span><input id="dieselPrice" type="number" step="any" value="1.1"></label>
+<label class="f"><span data-i18n="inLife">العمر الاقتصادي (yr)</span><input id="lifeYr" type="number" step="any" value="20"></label>
+<label class="f"><span data-i18n="inDiscount">معدل الخصم (%)</span><input id="discountPct" type="number" step="any" value="6"></label>
+</div>
+<div class="res" id="res7"></div><div class="err" id="err7" role="alert"></div>
+</section>
+
+<section class="card" id="m8">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i18n="m8Title">٨ · استيراد CSV ساعي صارم</span></h2>
+<p class="note" data-i18n="m8Note">ترويسة دقيقة فقط: hour,load_kW أو hour,load_kW,pv_kW (٢٤ صفاً، الساعات ٠–٢٣ مرتبة وكاملة)، أو timestamp,load_kW[,pv_kW] بطوابع ISO ساعية متتالية ٢٤ صفاً. قيم منتهية غير سالبة، بلا فراغات زائدة ولا صيغ ولا أسطر فارغة ولا أعمدة زائدة — الرفض صارم بأرقام الأسطر وبلا أي إصلاح صامت. عند القبول يُعاد حساب الإرسال والمؤشرات من ملفك ويُوسم المصدر «CSV المستخدم»؛ عمود pv_kW إن وُجد يحل محل شكل الشمس الاصطناعي.</p>
+<div class="eq" tabindex="0"><code>hour,load_kW[,pv_kW] &nbsp;|&nbsp; timestamp,load_kW[,pv_kW] &nbsp;(24 rows exactly)</code></div>
+<label class="f" style="display:block"><span data-i18n="csvLabel">نص CSV (الصق هنا أو حمّل ملفاً)</span><textarea id="csvText" spellcheck="false" placeholder="hour,load_kW,pv_kW&#10;0,399,0&#10;1,366,0"></textarea></label>
+<div class="rowbtns">
+<button class="btn" id="csvAnalyze" type="button" data-i18n="csvAnalyze">تحليل وتطبيق CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-i18n="csvSample">عيّنة اصطناعية موسومة</button>
+<button class="btn ghost" id="csvReset" type="button" data-i18n="csvReset">عودة للملف الاصطناعي الافتراضي</button>
+<button class="btn ghost" id="csvFileBtn" type="button" data-i18n="csvFile">تحميل ملف CSV</button>
+<input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden>
+</div>
+<p class="status" id="csvStatus" aria-live="polite"></p>
+<div class="res" id="res8"></div><div class="err" id="err8" role="alert"></div>
+</section>
+
+<section class="card" id="refs">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h14"/></svg><span data-i18n="refsTitle">المعادلات والمراجع وحدود النماذج</span></h2>
+<div class="eq" tabindex="0"><code>LF=avg/peak · Δf_ss=−R·f₀·ΔP/P_resp · RoCoF₀=−f₀ΔP/(2HS) · ΔV≈(RP+XQ)/V · SAIDI=ΣNᵢrᵢ/N_T · CRF=r(1+r)ⁿ/((1+r)ⁿ−1)</code></div>
+<p class="note" data-i18n="refsBody">المراجع المفاهيمية: تعريفات عامل الحمل والطاقة؛ إرسال أولوية تعليمي (ليس EMS/OPF)؛ انحدار التردد ومعادلة التأرجح كما تُدرَّس في أنظمة القدرة؛ تقريب ارتفاع الجهد الخطي وسعة الاستضافة الحرارية/الجهدية؛ مؤشرات SAIDI/SAIFI/CAIDI بتعريفات IEEE 1366 المفاهيمية؛ NPV وCRF وLCOE-lite المبسّط. الحدود: خطوات ساعية، أشكال شمس/رياح اصطناعية موسومة ما لم تستورد CSV، بلا تدفق قدرة AC، بلا حماية، بلا ديناميكية محولات، ويوم واحد يُعمَّم اقتصادياً. تعليمي فقط — ليس تصميماً ولا إعدادات حماية ولا موافقة ربط.</p>
+</section>
+
+<footer>
+<p><strong data-i18n="credit">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 63</p>
+<p><span data-i18n="contact">التواصل:</span> Instagram <a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-i18n="labsPlatform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-i18n="mortadaPlatform">منصة المطور مرتضى</a></p>
+<p data-i18n="footNote">تعليمي فقط — ليس تصميم شبكة ولا إعدادات حماية ولا موافقة ربط بالشبكة.</p>
+</footer>
+</div>
+
+<button class="sab-fab" id="sabFab" type="button" aria-label="صابونة AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-label="Sabouna AI">
+<div class="sab-head"><div class="ball" aria-hidden="true"><i></i><i></i></div><h3 data-i18n="sabName">صابونة AI</h3><button class="sab-close" id="sabClose" type="button" aria-label="Close">✕</button></div>
+<div class="sab-msgs" id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form class="sab-form" id="sabForm"><input id="sabInput" type="text" autocomplete="off" aria-label="رسالتك إلى صابونة AI"><button class="btn" type="submit" data-i18n="sabSend">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+/* LAB 63 — Smart Grid & Microgrid Engineering Lab. All calculations run locally.
+   Simplified educational models are labelled in the UI and docs/MODEL_NOTES.md. */
+const $=id=>document.getElementById(id);
+const SHAPES={
+ residential:[0.18,0.12,0.08,0.05,0.06,0.14,0.32,0.55,0.72,0.82,0.88,0.92,0.90,0.86,0.84,0.80,0.78,0.85,1.00,0.96,0.82,0.62,0.42,0.26],
+ commercial:[0.10,0.08,0.07,0.06,0.07,0.12,0.28,0.52,0.78,0.92,1.00,0.98,0.90,0.94,0.96,0.90,0.78,0.60,0.42,0.30,0.22,0.17,0.13,0.11],
+ industrial:[0.72,0.70,0.68,0.67,0.68,0.72,0.80,0.88,0.94,0.97,1.00,0.98,0.92,0.95,0.97,0.95,0.92,0.90,0.88,0.86,0.82,0.78,0.75,0.73]
+};
+const I18N={
+ar:{skip:"تخطَّ إلى لوحة التحكم",navDash:"لوحة التحكم",nav1:"الحمل",nav2:"الإرسال",nav3:"الاستجابة للطلب",nav4:"التردد",nav5:"المغذّي",nav6:"الموثوقية",nav7:"الاقتصاد",nav8:"CSV",
+title:"LAB 63 — مختبر هندسة الشبكات الذكية والشبكات المصغّرة",subtitle:"مختبر جامعي تفاعلي: ملف حمل ٢٤ ساعة، إرسال شبكة مصغّرة بقواعد واضحة، استجابة للطلب، تردد وقصور ذاتي، سعة استضافة مغذٍّ، مؤشرات موثوقية، واقتصاد — كلها محسوبة حياً في متصفحك.",credit:"المطور مرتضى / Developer Mortada",
+badge1:"حسابات حقيقية في المتصفح",badge2:"نماذج مبسّطة موسومة صراحة",badge3:"ملف افتراضي اصطناعي موسوم",badge4:"عربي RTL / English LTR",
+disclaimer:"تعليمي فقط: هذا المختبر ليس تصميم شبكة، ولا إعدادات حماية، ولا موافقة ربط بالشبكة. الإرسال بقواعد تعليمية مبسّطة (ليس نظام إدارة طاقة EMS ولا تدفق قدرة أمثل OPF)، وتقديرات التردد والمغذّي تقريبات مبسّطة موثقة الحدود داخل كل قسم.",
+dashTitle:"لوحة التحكم الحية — ١٤ مؤشراً",dashNote:"كل مؤشر محسوب من مدخلاتك الحالية. مصدر ملف الحمل الحالي:",chart1:"الحمل مقابل التوليد المتجدد (kW)",chart2:"حالة شحن البطارية SOC (%)",lgLoad:"الحمل",lgRen:"شمسي + رياح",lgGrid:"استيراد الشبكة",
+expCsv:"تصدير النتائج CSV",expJson:"تصدير JSON",expHourly:"تصدير الإرسال الساعي CSV",logTitle:"سجل الأحداث",
+m1Title:"١ · ملف الحمل والتوليد — ٢٤ ساعة",m1Note:"الملف الافتراضي اصطناعي موسوم: حمل كل ساعة = القاعدة + (الذروة − القاعدة) × عامل شكل الساعة. بدّل الشكل أو القيم، أو استورد CSV صارماً في القسم ٨ ليحل محل الحمل (والمصدر يُوسم دائماً). عامل الحمل = المتوسط ÷ الذروة.",
+inPeak:"ذروة الحمل (kW)",inBase:"حمل القاعدة (kW)",inShape:"شكل الملف الاصطناعي",shapeRes:"سكني (ذروة مسائية)",shapeCom:"تجاري (ذروة نهارية)",shapeInd:"صناعي (شبه ثابت)",
+m2Title:"٢ · إرسال الشبكة المصغّرة (قواعد تعليمية مبسّطة)",m2Note:"إرسال ساعي بقواعد أولوية معلنة — ليس EMS ولا تدفق قدرة أمثل (OPF) ولا محاكاة ديناميكية: المتجدد أولاً، فائضه يشحن البطارية ثم يُصدَّر ثم يُقلَّص؛ العجز تغطيه البطارية ثم الشبكة ثم الديزل، وما بقي طاقة غير ملبّاة. شكل الشمس جيبي اصطناعي موسوم (٠٦–١٨) وشكل الرياح جيبي حول معامل سعة تدخله قبل القصّ إلى [٠،١] (القصّ قد يغيّر المتوسط الفعلي). الاكتفاء الذاتي (مبسّط) يحسب الديزل توليداً محلياً.",
+inPv:"قدرة الشمسي (kWp)",inWind:"قدرة الرياح (kW)",inWindCf:"معامل سعة الرياح المتوسط قبل القصّ (٠–١)",inWindAmp:"سعة تذبذب الرياح (٠–١)",inBattKwh:"سعة البطارية (kWh)",inBattCh:"قدرة الشحن (kW)",inBattDis:"قدرة التفريغ (kW)",inEffCh:"كفاءة الشحن (%)",inEffDis:"كفاءة التفريغ (%)",inSocMin:"SOC الأدنى (%)",inSocMax:"SOC الأعلى (%)",inSocInit:"SOC الابتدائي (%)",inDiesel:"قدرة الديزل الاحتياطي (kW)",inFuel:"استهلاك الديزل (L/kWh)",inCo2:"عامل انبعاث الديزل (kgCO₂/L)",inGridImp:"حد استيراد الشبكة (kW)",inGridExp:"حد تصدير الشبكة (kW)",inIsland:"وضع الجزيرة (بلا شبكة)",
+m3Title:"٣ · الاستجابة للطلب وحلاقة الذروة",m3Note:"يُنقل الجزء القابل للإزاحة من حمل نافذة الذروة بالتساوي إلى نافذة الوادي (الطاقة محفوظة تماماً؛ تحليل مستقل على ملف الحمل الحالي، لا يغيّر إرسال القسم ٢). التوفير = الذروة المحلوقة × تعريفة الطلب التي تدخلها.",
+inShift:"الحمل القابل للإزاحة (%)",inPeakStart:"بداية نافذة الذروة (ساعة ٠–٢٣)",inPeakEnd:"نهاية نافذة الذروة (ساعة ١–٢٤)",inValleyStart:"بداية نافذة الوادي (ساعة ٠–٢٣)",inValleyEnd:"نهاية نافذة الوادي (ساعة ١–٢٤)",inDemandCharge:"تعريفة الطلب ($/kW·شهر)",
+m4Title:"٤ · انحدار التردد والقصور الذاتي (تقدير تعليمي مبسّط)",m4Note:"تقديرات مغلقة الصيغة موسومة مبسّطة — ليست محاكاة ديناميكية ولا شهادة استقرار: انحراف الحالة المستقرة من علاقة الانحدار، ومعدل تغير التردد الابتدائي RoCoF من معادلة التأرجح، والحضيض تقريب فجّ = الأكبر بين أثر تأخر الحاكم وانحراف الحالة المستقرة. لا تخميد حمل ولا تحكم ثانوي ولا حدود صمامات.",
+inF0:"التردد الاسمي f₀ (Hz)",inDist:"الاضطراب — فقد توليد (MW)",inH:"ثابت القصور H (s)",inDroop:"الانحدار R (%)",inResp:"القدرة المستجيبة للانحدار (MW)",inSysMva:"قاعدة النظام S (MVA)",inGovDelay:"تأخر استجابة الحاكم (s)",inFreqLimit:"حد انحراف التردد المسموح (Hz)",
+m5Title:"٥ · سعة استضافة المغذّي وارتفاع الجهد (تقريب مبسّط)",m5Note:"تقريب خطي موسوم مبسّط لارتفاع الجهد عند حقن شمسي في نهاية مغذٍّ شعاعي — ليس تدفق قدرة ولا دراسة ربط: لا منظمات جهد ولا مكثفات ولا عدم توازن أطوار. الخسائر I²R مبسّطة بتيار الحقن وحده. التيار وسعة الاستضافة وارتفاع الجهد كلها على أساس الحقن الإجمالي (gross) عند نهاية المغذّي، لا صافياً بعد طرح حمل المغذّي؛ حمل المغذّي يُستخدم فقط لكشف التدفق العكسي.",
+inFeederKv:"جهد المغذّي خط-لخط (kV)",inROhm:"المقاومة R (Ω/km)",inXOhm:"المفاعلة X (Ω/km)",inLength:"طول المغذّي (km)",inPvInj:"الحقن الشمسي عند النهاية (kW)",inPf:"معامل القدرة pf (٠–١)",inQMode:"القدرة غير الفعالة",qInject:"حقن Q (يرفع الجهد)",qAbsorb:"امتصاص Q (يخفض الجهد)",qUnity:"pf = 1 (Q = 0)",inVoltLimit:"حد ارتفاع الجهد (%)",inAmpacity:"سعة الموصل الحرارية (A)",inFeederLoad:"حمل المغذّي الحالي (kW)",
+m6Title:"٦ · مؤشرات الموثوقية SAIDI / SAIFI / CAIDI",m6Note:"من جدول أحداث انقطاع تدخله (يُفترض أنها أحداث سنة واحدة): SAIDI دقائق انقطاع لكل مشترك، SAIFI انقطاعات لكل مشترك، CAIDI = SAIDI/SAIFI مدة الاستعادة المتوسطة. الطاقة غير المورّدة ENS بمتوسط حمل المشترك الذي تدخله، والتوافر سنوي تقريبي.",
+inTotalCust:"إجمالي المشتركين المخدومين N_T",inKwCust:"متوسط حمل المشترك (kW)",ev1c:"حدث ١ — مشتركون منقطعون",ev1d:"حدث ١ — المدة (h)",ev2c:"حدث ٢ — مشتركون منقطعون",ev2d:"حدث ٢ — المدة (h)",ev3c:"حدث ٣ — مشتركون منقطعون",ev3d:"حدث ٣ — المدة (h)",ev4c:"حدث ٤ — مشتركون منقطعون",ev4d:"حدث ٤ — المدة (h)",
+m7Title:"٧ · اقتصاد الشبكة المصغّرة (مبسّط موسوم)",m7Note:"اقتصاد مبسّط موسوم: يُعمَّم يوم الإرسال الحالي ×٣٦٥ (يوم واحد يمثل السنة — حدّ صريح)، قيمة الطاقة الملبّاة محلياً بسعر الشراء الذي تدخله، زائد إيراد التصدير وتوفير تعريفة الطلب، ناقص التشغيل والوقود. LCOE-lite = (CAPEX·CRF + OPEX + الوقود + كلفة الشبكة الصافية السنوية) ÷ الطاقة الملبّاة سنوياً، وكلفة الشبكة الصافية = ٣٦٥×(طاقة الاستيراد×سعر الشراء − طاقة التصدير×سعر التصدير) حتى لا تُخفى كلفة الطاقة المستوردة؛ ويستبعد الضرائب والاستبدالات والتدهور والقيمة المتبقية والتمويل وسعر الكربون.",
+inCapex:"الكلفة الرأسمالية CAPEX ($)",inOpex:"التشغيل والصيانة السنوي OPEX ($/yr)",inPrice:"سعر شراء الكهرباء ($/kWh)",inExpPrice:"سعر التصدير ($/kWh)",inDieselPrice:"سعر الديزل ($/L)",inLife:"العمر الاقتصادي (yr)",inDiscount:"معدل الخصم (%)",
+m8Title:"٨ · استيراد CSV ساعي صارم",m8Note:"ترويسة دقيقة فقط: hour,load_kW أو hour,load_kW,pv_kW (٢٤ صفاً، الساعات ٠–٢٣ مرتبة وكاملة)، أو timestamp,load_kW[,pv_kW] بطوابع ISO ساعية متتالية ٢٤ صفاً. قيم منتهية غير سالبة، بلا فراغات زائدة ولا صيغ ولا أسطر فارغة ولا أعمدة زائدة — الرفض صارم بأرقام الأسطر وبلا أي إصلاح صامت. عند القبول يُعاد حساب الإرسال والمؤشرات من ملفك ويُوسم المصدر «CSV المستخدم»؛ عمود pv_kW إن وُجد يحل محل شكل الشمس الاصطناعي.",
+csvLabel:"نص CSV (الصق هنا أو حمّل ملفاً)",csvAnalyze:"تحليل وتطبيق CSV",csvSample:"عيّنة اصطناعية موسومة",csvReset:"عودة للملف الاصطناعي الافتراضي",csvFile:"تحميل ملف CSV",
+refsTitle:"المعادلات والمراجع وحدود النماذج",refsBody:"المراجع المفاهيمية: تعريفات عامل الحمل والطاقة؛ إرسال أولوية تعليمي (ليس EMS/OPF)؛ انحدار التردد ومعادلة التأرجح كما تُدرَّس في أنظمة القدرة؛ تقريب ارتفاع الجهد الخطي وسعة الاستضافة الحرارية/الجهدية؛ مؤشرات SAIDI/SAIFI/CAIDI بتعريفات IEEE 1366 المفاهيمية؛ NPV وCRF وLCOE-lite المبسّط. الحدود: خطوات ساعية، أشكال شمس/رياح اصطناعية موسومة ما لم تستورد CSV، بلا تدفق قدرة AC، بلا حماية، بلا ديناميكية محولات، ويوم واحد يُعمَّم اقتصادياً. تعليمي فقط — ليس تصميماً ولا إعدادات حماية ولا موافقة ربط.",
+contact:"التواصل:",labsPlatform:"المنصة الموحدة للمختبرات",mortadaPlatform:"منصة المطور مرتضى",footNote:"تعليمي فقط — ليس تصميم شبكة ولا إعدادات حماية ولا موافقة ربط بالشبكة.",
+sabName:"صابونة AI",sabSend:"إرسال",sabPlaceholder:"اسأل صابونة عن قيمك الحالية أو أي سؤال…",
+srcSynthetic:"ملف اصطناعي افتراضي موسوم",srcUserCsv:"CSV المستخدم",srcSampleCsv:"عيّنة CSV اصطناعية موسومة",srcPvCsv:" + عمود pv_kW من CSV",
+invalidHead:"مدخلات غير صالحة — النتائج مفرّغة بدل عرض قيم قديمة:",mustRange:"يجب أن يكون بين",mustInt:"يجب أن يكون عدداً صحيحاً",notNumber:"ليس رقماً منتهياً",
+yes:"نعم",no:"لا",noData:"لا بيانات صالحة",exportUnavailable:"التصدير غير متاح: صحّح المدخلات أولاً.",exportDone:"تم تصدير الملف.",
+logInit:"بدأ المختبر بالملف الاصطناعي الافتراضي الموسوم.",logCsvOk:"قُبل CSV وأُعيد حساب الإرسال منه.",logCsvBad:"رُفض CSV صارماً — بقي الملف السابق.",logReset:"عاد الملف الاصطناعي الافتراضي.",logSample:"حُمّلت العيّنة الاصطناعية الموسومة.",logIslandOn:"فُعّل وضع الجزيرة.",logIslandOff:"أُلغي وضع الجزيرة.",logExport:"صُدّر ملف نتائج.",
+thHour:"الساعة",thLoad:"الحمل kW",thPv:"شمسي kW",thWind:"رياح kW",thBatt:"بطارية kW (+تفريغ)",thImp:"استيراد kW",thExp:"تصدير kW",thDiesel:"ديزل kW",thUnmet:"غير ملبّى kW",thSoc:"SOC %",
+chartSummary:"الذروة {peak} kW، الطاقة {energy} kWh، الكسر المتجدد {ren}٪، الاكتفاء الذاتي {self}٪، غير الملبّى {unmet} kWh.",
+csvAccepted:"قُبل CSV ({kind}) — ٢٤ صفاً، وأُعيد حساب الإرسال والمؤشرات. المصدر: {source}.",csvRejected:"رُفض CSV صارماً ({n} خطأ) — لم يتغير الملف الحالي:",csvFileErr:"تعذّرت قراءة الملف.",csvEmpty:"الصق نص CSV أولاً أو حمّل عيّنة.",
+stUnmet:"تنبيه: طاقة غير ملبّاة في هذا الإرسال — زد القدرة أو حد الشبكة أو خفّض الحمل.",stIsland:"وضع الجزيرة مفعّل: الاستيراد والتصدير صفر قسراً.",stCaidi:"CAIDI غير معرّف عند SAIFI = 0 (لا انقطاعات).",stNoPayback:"لا استرداد: التدفق النقدي السنوي غير موجب.",stFreqOk:"كلٌّ من الحالة المستقرة والحضيض التقديري ضمن حد الانحراف الذي أدخلته.",stFreqBad:"يتجاوز حد الانحراف الذي أدخلته.",
+limitVoltage:"الحد الجهدي",limitThermal:"الحد الحراري",
+errBasePeak:"حمل القاعدة يجب أن يكون أصغر من ذروة الحمل أو مساوياً لها",errSocOrder:"SOC الأدنى يجب أن يكون أصغر من SOC الأعلى",errSocInit:"SOC الابتدائي يجب أن يكون بين SOC الأدنى وSOC الأعلى",
+errPeakWindow:"بداية نافذة الذروة يجب أن تكون قبل نهايتها",errValleyWindow:"بداية نافذة الوادي يجب أن تكون قبل نهايتها",errWindowsOverlap:"نافذتا الذروة والوادي متداخلتان",
+errEvCust:"{f} يجب أن يكون أصغر من إجمالي المشتركين أو مساوياً له",errRelAgg:"مجموع (المشتركون × المدة) لكل الأحداث يتجاوز ٨٧٦٠ ساعة × إجمالي المشتركين — التوافر سيصبح سالباً؛ صحّح الأحداث",
+errNonFinite:"أنتجت المدخلات نتيجة غير منتهية (قيم متطرفة الصغر أو الكبر) — النتائج مفرّغة؛ قرّب المدخلات من قيم واقعية",
+notVoltLimited:"غير محدود بالجهد",thCurtail:"مقلَّص kW",
+stLcoeNull:"LCOE-lite غير معرّف: الطاقة الملبّاة صفر، فلا مقام للقسمة.",stDrExcluded:"تنبيه: قسم الاستجابة للطلب غير صالح، فتوفير تعريفة الطلب مستبعد من هذا الاقتصاد (لا يُحتسب صفراً بصمت).",
+stDrNewPeak:"تنبيه: النقل إلى الوادي خلق ذروة جديدة أعلى من الأصلية (الذروة المحلوقة سالبة) — راجع النافذتين والنسبة.",
+stFreqSsBad:"يتجاوز انحراف الحالة المستقرة حدّك، والحضيض التقديري ضمن الحد.",stFreqNadirBad:"الحالة المستقرة ضمن حدّك، لكن الحضيض التقديري يتجاوز الحد.",
+stFreqBothBad:"كلٌّ من انحراف الحالة المستقرة والحضيض التقديري يتجاوز حدّك.",
+stFeederGross:"التيار والاستضافة وارتفاع الجهد على أساس الحقن الإجمالي، لا صافياً بعد حمل المغذّي.",
+stWindClamp:"قصّ معامل سعة الرياح إلى [٠،١] غيّر المتوسط: المدخل قبل القصّ {entered} والفعلي {actual}.",
+csvTooBig:"النص/الملف أكبر من حد ١ ميغابايت تقريباً — رُفض دون قراءة. الصق ٢٤ صفاً ساعياً فقط.",
+sampleInvalid:"لم تُحمَّل العيّنة الاصطناعية: صحّح المدخلات التالية أولاً (بقي الملف الحالي كما هو):",
+csvKindHour:"ترويسة hour",csvKindTimestamp:"ترويسة timestamp",
+srcPvShape:"شكل شمسي اصطناعي موسوم (قدرة من مدخلات المستخدم)",srcWindShape:"شكل رياح اصطناعي موسوم (معامل سعة من مدخلات المستخدم)",
+srcPvCsvUser:"عمود pv_kW من CSV المستخدم",srcPvCsvSample:"عمود pv_kW من عيّنة CSV اصطناعية موسومة",
+srcTariff:"تعريفة طلب من مدخلات المستخدم",srcEconInputs:"مدخلات اقتصادية من المستخدم",srcDispatch:"إرسال محسوب من الملف الحالي",
+ariaHero:"مشهد شبكة ذكية متحرك: شمسي ورياح وبطارية وشبكة ومنازل تتبادل نبضات القدرة",ariaChart1:"رسم الحمل والتوليد المتجدد على مدار ٢٤ ساعة",ariaChart2:"رسم حالة شحن البطارية",sabInputLabel:"رسالتك إلى صابونة AI",
+csvErrEmpty:"إدخال فارغ",csvErrBlank:"السطر {line}: سطر فارغ",csvErrHeaderRows:"السطر ١: يلزم ترويسة + ٢٤ صف بيانات",
+csvErrUnterminated:"السطر {line}: حقل مقتبس غير مغلق",csvErrAfterQuote:"السطر {line}: أحرف بعد علامة الاقتباس الختامية",csvErrStrayQuote:"السطر {line}: علامة اقتباس زائدة",
+csvErrNotStrict:"السطر {line}: ليس رقماً صارماً: {value}",csvErrNonFinite:"السطر {line}: قيمة غير منتهية: {value}",
+csvErrUnderflow:"السطر {line}: قيمة تؤول إلى الصفر (underflow) مرفوضة: {value}",csvErrNegative:"السطر {line}: قيمة سالبة غير مسموحة: {value}",
+csvErrAboveCap:"السطر {line}: قيمة فوق حد 1000000 kW: {value}",
+csvErrBadHeader:"السطر ١: الترويسة يجب أن تكون بالضبط hour,load_kW[,pv_kW] أو timestamp,load_kW[,pv_kW]",
+csvErrRowCount:"يلزم ٢٤ صف بيانات بالضبط، وُجد {n}",csvErrFieldCount:"السطر {line}: يلزم {expected} حقول، وُجد {got}",
+csvErrStraySpaces:"السطر {line}: فراغات زائدة غير مسموحة",csvErrHourInt:"السطر {line}: الساعة يجب أن تكون عدداً صحيحاً ٠–٢٣",
+csvErrHourSeq:"السطر {line}: الساعة يجب أن تكون {r} (كاملة متزايدة ٠–٢٣)، وُجدت {h}",
+csvErrTsFormat:"السطر {line}: الطابع الزمني يجب أن يكون ISO بصيغة YYYY-MM-DDTHH:MM[:SS]",
+csvErrTsInvalid:"السطر {line}: طابع زمني غير صالح في التقويم",csvErrTsOnHour:"السطر {line}: الطابع الزمني يجب أن يكون على رأس الساعة",
+csvErrTsConsecutive:"السطر {line}: الطوابع الزمنية يجب أن تكون ساعية متتالية متزايدة",
+csvErrIncomplete:"ملف ناقص: يلزم ٢٤ صفاً صالحاً",
+docTitle:"LAB 63 — مختبر هندسة الشبكات الذكية والشبكات المصغّرة | المطور مرتضى"},
+en:{skip:"Skip to dashboard",navDash:"Dashboard",nav1:"Load",nav2:"Dispatch",nav3:"Demand response",nav4:"Frequency",nav5:"Feeder",nav6:"Reliability",nav7:"Economics",nav8:"CSV",
+title:"LAB 63 — Smart Grid & Microgrid Engineering Lab",subtitle:"An interactive university lab: 24-hour load profile, rule-based microgrid dispatch, demand response, frequency droop and inertia, feeder hosting capacity, reliability indices and economics — all computed live in your browser.",credit:"المطور مرتضى / Developer Mortada",
+badge1:"Real in-browser calculation",badge2:"Simplified models explicitly labelled",badge3:"Labelled synthetic default profile",badge4:"Arabic RTL / English LTR",
+disclaimer:"Educational only: this lab is not grid design, protection settings, or interconnection approval. Dispatch is simplified rule-based educational dispatch (not an EMS or optimal power flow), and frequency/feeder estimates are simplified approximations with documented limits in each section.",
+dashTitle:"Live dashboard — 14 indicators",dashNote:"Every indicator is computed from your current inputs. Current load-profile source:",chart1:"Load vs renewable generation (kW)",chart2:"Battery state of charge SOC (%)",lgLoad:"Load",lgRen:"PV + wind",lgGrid:"Grid import",
+expCsv:"Export results CSV",expJson:"Export JSON",expHourly:"Export hourly dispatch CSV",logTitle:"Event log",
+m1Title:"1 · Load & generation profile — 24 hours",m1Note:"The default profile is labelled synthetic: each hour's load = base + (peak − base) × hour shape factor. Change the shape or values, or import a strict CSV in section 8 to replace the load (source always labelled). Load factor = average ÷ peak.",
+inPeak:"Peak load (kW)",inBase:"Base load (kW)",inShape:"Synthetic profile shape",shapeRes:"Residential (evening peak)",shapeCom:"Commercial (daytime peak)",shapeInd:"Industrial (near-flat)",
+m2Title:"2 · Microgrid dispatch (simplified educational rules)",m2Note:"Hourly priority-rule dispatch — not an EMS, optimal power flow (OPF) or dynamic simulation: renewables first; surplus charges the battery, then exports, then curtails; deficit is met by battery, then grid, then diesel, and any remainder is unmet energy. Solar shape is a labelled synthetic sine (06–18); wind shape is a sine around your entered mean capacity factor before clamping to [0,1] (clamping can change the actual mean). Self-sufficiency (simplified) counts diesel as local generation.",
+inPv:"PV capacity (kWp)",inWind:"Wind capacity (kW)",inWindCf:"Mean wind capacity factor before clamping (0–1)",inWindAmp:"Wind variability amplitude (0–1)",inBattKwh:"Battery capacity (kWh)",inBattCh:"Charge power (kW)",inBattDis:"Discharge power (kW)",inEffCh:"Charge efficiency (%)",inEffDis:"Discharge efficiency (%)",inSocMin:"Minimum SOC (%)",inSocMax:"Maximum SOC (%)",inSocInit:"Initial SOC (%)",inDiesel:"Diesel backup capacity (kW)",inFuel:"Diesel consumption (L/kWh)",inCo2:"Diesel emission factor (kgCO₂/L)",inGridImp:"Grid import limit (kW)",inGridExp:"Grid export limit (kW)",inIsland:"Islanded mode (no grid)",
+m3Title:"3 · Demand response & peak shaving",m3Note:"The shiftable share of peak-window load moves evenly into the valley window (energy exactly conserved; a standalone analysis on the current load profile — it does not change section 2 dispatch). Saving = shaved peak × your entered demand tariff.",
+inShift:"Shiftable load (%)",inPeakStart:"Peak window start (hour 0–23)",inPeakEnd:"Peak window end (hour 1–24)",inValleyStart:"Valley window start (hour 0–23)",inValleyEnd:"Valley window end (hour 1–24)",inDemandCharge:"Demand charge ($/kW·month)",
+m4Title:"4 · Frequency droop & inertia (simplified educational estimate)",m4Note:"Closed-form estimates, labelled simplified — not a dynamic simulation or stability certification: steady-state deviation from the droop relation, initial RoCoF from the swing equation, and a crude nadir estimate = the larger of governor-delay effect and steady-state deviation. No load damping, secondary control or valve limits.",
+inF0:"Nominal frequency f₀ (Hz)",inDist:"Disturbance — generation loss (MW)",inH:"Inertia constant H (s)",inDroop:"Droop R (%)",inResp:"Droop-responsive capacity (MW)",inSysMva:"System base S (MVA)",inGovDelay:"Governor response delay (s)",inFreqLimit:"Allowed frequency deviation (Hz)",
+m5Title:"5 · Feeder hosting capacity & voltage rise (simplified approximation)",m5Note:"A labelled simplified linear voltage-rise approximation for PV injection at the end of a radial feeder — not a power flow or interconnection study: no voltage regulators, capacitors or phase imbalance. I²R losses are simplified to the injection current alone. Current, hosting capacity and voltage rise are all on a gross-injection basis at the feeder end, not net of feeder load; feeder load is used only to flag reverse flow.",
+inFeederKv:"Feeder line-line voltage (kV)",inROhm:"Resistance R (Ω/km)",inXOhm:"Reactance X (Ω/km)",inLength:"Feeder length (km)",inPvInj:"PV injection at feeder end (kW)",inPf:"Power factor pf (0–1)",inQMode:"Reactive power",qInject:"Inject Q (raises voltage)",qAbsorb:"Absorb Q (lowers voltage)",qUnity:"pf = 1 (Q = 0)",inVoltLimit:"Voltage-rise limit (%)",inAmpacity:"Conductor thermal rating (A)",inFeederLoad:"Current feeder load (kW)",
+m6Title:"6 · Reliability indices SAIDI / SAIFI / CAIDI",m6Note:"From an interruption-events table you enter (assumed to be one year of events): SAIDI is interruption minutes per customer, SAIFI interruptions per customer, CAIDI = SAIDI/SAIFI mean restoration time. ENS uses your entered average customer load; availability is an approximate annual figure.",
+inTotalCust:"Total customers served N_T",inKwCust:"Average customer load (kW)",ev1c:"Event 1 — customers interrupted",ev1d:"Event 1 — duration (h)",ev2c:"Event 2 — customers interrupted",ev2d:"Event 2 — duration (h)",ev3c:"Event 3 — customers interrupted",ev3d:"Event 3 — duration (h)",ev4c:"Event 4 — customers interrupted",ev4d:"Event 4 — duration (h)",
+m7Title:"7 · Microgrid economics (labelled simplified)",m7Note:"Labelled simplified economics: the current dispatch day is annualised ×365 (one day represents the year — an explicit limit); locally served energy is valued at your entered purchase price, plus export revenue and demand-charge saving, minus OPEX and fuel. LCOE-lite = (CAPEX·CRF + OPEX + fuel + annual net grid cost) ÷ annual served energy, where net grid cost = 365×(import kWh×purchase price − export kWh×export price), so imported energy is not treated as free; it excludes taxes, replacements, degradation, salvage value, financing and carbon price.",
+inCapex:"Capital cost CAPEX ($)",inOpex:"Annual OPEX ($/yr)",inPrice:"Electricity purchase price ($/kWh)",inExpPrice:"Export price ($/kWh)",inDieselPrice:"Diesel price ($/L)",inLife:"Economic life (yr)",inDiscount:"Discount rate (%)",
+m8Title:"8 · Strict hourly CSV import",m8Note:"Exact headers only: hour,load_kW or hour,load_kW,pv_kW (24 rows, hours 0–23 complete and in order), or timestamp,load_kW[,pv_kW] with 24 consecutive hourly ISO timestamps. Finite non-negative values, no stray spaces, formulas, blank lines or extra columns — strict rejection with line numbers and no silent fixes. On acceptance, dispatch and indicators recompute from your file and the source is labelled “user CSV”; a pv_kW column, if present, replaces the synthetic solar shape.",
+csvLabel:"CSV text (paste here or load a file)",csvAnalyze:"Analyze & apply CSV",csvSample:"Labelled synthetic sample",csvReset:"Back to synthetic default profile",csvFile:"Load CSV file",
+refsTitle:"Equations, references & model limits",refsBody:"Conceptual references: load-factor and energy definitions; educational priority dispatch (not EMS/OPF); frequency droop and the swing equation as taught in power systems; linear voltage-rise approximation and thermal/voltage hosting limits; SAIDI/SAIFI/CAIDI in the conceptual IEEE 1366 sense; NPV, CRF and simplified LCOE-lite. Limits: hourly steps, labelled synthetic solar/wind shapes unless you import CSV, no AC power flow, no protection, no inverter dynamics, and one day annualised for economics. Educational only — not design, protection settings or interconnection approval.",
+contact:"Contact:",labsPlatform:"Unified labs platform",mortadaPlatform:"Mortada Platform",footNote:"Educational only — not grid design, protection settings or interconnection approval.",
+sabName:"Sabouna AI",sabSend:"Send",sabPlaceholder:"Ask Sabouna about your current values or anything…",
+srcSynthetic:"labelled synthetic default profile",srcUserCsv:"user CSV",srcSampleCsv:"labelled synthetic sample CSV",srcPvCsv:" + pv_kW column from CSV",
+invalidHead:"Invalid inputs — results cleared instead of showing stale values:",mustRange:"must be between",mustInt:"must be an integer",notNumber:"is not a finite number",
+yes:"Yes",no:"No",noData:"No valid data",exportUnavailable:"Export unavailable: fix the inputs first.",exportDone:"File exported.",
+logInit:"Lab started with the labelled synthetic default profile.",logCsvOk:"CSV accepted; dispatch recomputed from it.",logCsvBad:"CSV strictly rejected — previous profile kept.",logReset:"Returned to the synthetic default profile.",logSample:"Labelled synthetic sample loaded.",logIslandOn:"Islanded mode enabled.",logIslandOff:"Islanded mode disabled.",logExport:"Results file exported.",
+thHour:"Hour",thLoad:"Load kW",thPv:"PV kW",thWind:"Wind kW",thBatt:"Battery kW (+discharge)",thImp:"Import kW",thExp:"Export kW",thDiesel:"Diesel kW",thUnmet:"Unmet kW",thSoc:"SOC %",
+chartSummary:"Peak {peak} kW, energy {energy} kWh, renewable fraction {ren}%, self-sufficiency {self}%, unmet {unmet} kWh.",
+csvAccepted:"CSV accepted ({kind}) — 24 rows; dispatch and indicators recomputed. Source: {source}.",csvRejected:"CSV strictly rejected ({n} errors) — current profile unchanged:",csvFileErr:"Could not read the file.",csvEmpty:"Paste CSV text first or load the sample.",
+stUnmet:"Warning: unmet energy in this dispatch — add capacity or grid limit, or reduce load.",stIsland:"Islanded mode on: import and export forced to zero.",stCaidi:"CAIDI is undefined at SAIFI = 0 (no interruptions).",stNoPayback:"No payback: annual cash flow is not positive.",stFreqOk:"Both steady state and the estimated nadir are within your entered deviation limit.",stFreqBad:"Exceeds your entered deviation limit.",
+limitVoltage:"voltage limit",limitThermal:"thermal limit",
+errBasePeak:"Base load must be less than or equal to peak load",errSocOrder:"Minimum SOC must be less than maximum SOC",errSocInit:"Initial SOC must lie between minimum and maximum SOC",
+errPeakWindow:"Peak window start must be before its end",errValleyWindow:"Valley window start must be before its end",errWindowsOverlap:"Peak and valley windows overlap",
+errEvCust:"{f} must be less than or equal to total customers",errRelAgg:"Total (customers × duration) over all events exceeds 8760 h × total customers — availability would go negative; fix the events",
+errNonFinite:"Inputs produced a non-finite result (extreme tiny/huge values) — results cleared; bring inputs closer to realistic values",
+notVoltLimited:"not voltage-limited",thCurtail:"Curtailed kW",
+stLcoeNull:"LCOE-lite is undefined: served energy is zero, so there is no denominator.",stDrExcluded:"Note: the demand-response section is invalid, so the demand-charge saving is excluded from these economics (not silently counted as a real zero).",
+stDrNewPeak:"Warning: shifting into the valley created a new peak higher than the original (peak shaved is negative) — check the windows and percentage.",
+stFreqSsBad:"Steady-state deviation exceeds your limit; the estimated nadir is within it.",stFreqNadirBad:"Steady state is within your limit, but the estimated nadir exceeds it.",
+stFreqBothBad:"Both steady-state deviation and the estimated nadir exceed your limit.",
+stFeederGross:"Current, hosting and voltage rise are on a gross-injection basis, not net of feeder load.",
+stWindClamp:"Clamping the wind capacity factor to [0,1] changed its mean: entered before clamping {entered}, actual {actual}.",
+csvTooBig:"Text/file is larger than the ~1 MB cap — rejected without reading. Paste only 24 hourly rows.",
+sampleInvalid:"Synthetic sample not loaded: fix these inputs first (current profile unchanged):",
+csvKindHour:"hour header",csvKindTimestamp:"timestamp header",
+srcPvShape:"labelled synthetic PV shape (capacity from user inputs)",srcWindShape:"labelled synthetic wind shape (capacity factor from user inputs)",
+srcPvCsvUser:"pv_kW column from user CSV",srcPvCsvSample:"pv_kW column from labelled synthetic sample CSV",
+srcTariff:"demand tariff from user inputs",srcEconInputs:"economics inputs from user",srcDispatch:"dispatch computed from current profile",
+ariaHero:"Animated smart grid scene: solar, wind, battery, grid and homes exchanging power pulses",ariaChart1:"24-hour load and renewable generation chart",ariaChart2:"Battery state of charge chart",sabInputLabel:"Your message to Sabouna AI",
+csvErrEmpty:"empty input",csvErrBlank:"line {line}: blank line",csvErrHeaderRows:"line 1: header plus 24 data rows required",
+csvErrUnterminated:"line {line}: unterminated quoted field",csvErrAfterQuote:"line {line}: characters after closing quote",csvErrStrayQuote:"line {line}: stray quote",
+csvErrNotStrict:"line {line}: not a strict number: {value}",csvErrNonFinite:"line {line}: non-finite value: {value}",
+csvErrUnderflow:"line {line}: underflow to zero rejected: {value}",csvErrNegative:"line {line}: negative value not allowed: {value}",
+csvErrAboveCap:"line {line}: value above 1000000 kW cap: {value}",
+csvErrBadHeader:"line 1: header must be exactly hour,load_kW[,pv_kW] or timestamp,load_kW[,pv_kW]",
+csvErrRowCount:"expected exactly 24 data rows, got {n}",csvErrFieldCount:"line {line}: expected {expected} fields, got {got}",
+csvErrStraySpaces:"line {line}: stray spaces not allowed",csvErrHourInt:"line {line}: hour must be an integer 0-23",
+csvErrHourSeq:"line {line}: hour must be {r} (complete, increasing 0-23), got {h}",
+csvErrTsFormat:"line {line}: timestamp must be ISO YYYY-MM-DDTHH:MM[:SS]",
+csvErrTsInvalid:"line {line}: invalid calendar timestamp",csvErrTsOnHour:"line {line}: timestamp must be on the hour",
+csvErrTsConsecutive:"line {line}: timestamps must be consecutive hourly, increasing",
+csvErrIncomplete:"incomplete profile: 24 valid rows required",
+docTitle:"LAB 63 — Smart Grid & Microgrid Engineering Lab | Developer Mortada"}
+};
+/* Result/KPI labels: key -> [Arabic, English, unit, decimals] */
+const R={
+peak:["ذروة الحمل","Peak load","kW",1],energy:["طاقة اليوم","Daily energy","kWh",0],avgLoad:["متوسط الحمل","Average load","kW",1],minLoad:["أدنى حمل","Minimum load","kW",1],
+loadFactor:["عامل الحمل","Load factor","%",1],peakAvg:["نسبة الذروة/المتوسط","Peak/average ratio","×",3],peakHour:["ساعة الذروة","Peak hour","h",0],
+pvEnergy:["طاقة الشمسي","PV energy","kWh",0],windEnergy:["طاقة الرياح","Wind energy","kWh",0],renGen:["التوليد المتجدد","Renewable generation","kWh",0],
+renFrac:["الكسر المتجدد (مبسّط)","Renewable fraction (simplified)","%",1],selfSuff:["الاكتفاء الذاتي (مبسّط)","Self-sufficiency (simplified)","%",1],
+gridImpE:["استيراد الشبكة","Grid import","kWh",0],gridExpE:["تصدير الشبكة","Grid export","kWh",0],curtailed:["طاقة مقلَّصة","Curtailed energy","kWh",1],
+unmet:["طاقة غير ملبّاة","Unmet energy","kWh",1],served:["طاقة ملبّاة","Served energy","kWh",0],dieselE:["طاقة الديزل","Diesel energy","kWh",0],
+dieselL:["وقود الديزل","Diesel fuel","L",1],co2:["انبعاثات الديزل CO₂","Diesel CO₂ emissions","kg",1],
+battChE:["طاقة الشحن","Battery charged","kWh",0],battDisE:["طاقة التفريغ","Battery discharged","kWh",0],cycles:["دورات مكافئة/يوم","Equivalent cycles/day","",3],
+socEnd:["SOC النهائي","Final SOC","%",1],maxImp:["أعلى استيراد ساعي","Max hourly import","kW",1],
+shifted:["طاقة منقولة","Shifted energy","kWh",1],peakBefore:["الذروة قبل","Peak before","kW",1],peakAfter:["الذروة بعد","Peak after","kW",1],
+shaved:["ذروة محلوقة","Peak shaved","kW",1],saveMonth:["توفير شهري","Monthly saving","$",2],saveYear:["توفير سنوي","Annual saving","$",0],
+dfSs:["انحراف التردد المستقر Δf","Steady-state Δf","Hz",3],rocof:["RoCoF الابتدائي","Initial RoCoF","Hz/s",3],nadir:["الحضيض التقديري (مبسّط)","Estimated nadir (simplified)","Hz",3],
+fSs:["التردد المستقر","Steady-state frequency","Hz",3],fNadir:["تردد الحضيض التقديري","Estimated nadir frequency","Hz",3],respReq:["قدرة مستجيبة مطلوبة للحد","Responsive capacity required for limit","MW",1],
+dV:["ارتفاع الجهد ΔV (تقريبي)","Voltage rise ΔV (approx.)","kV",3],dVPct:["ارتفاع الجهد","Voltage rise","%",2],hostVolt:["حد الاستضافة الجهدي","Voltage hosting limit","kW",0],
+hostTherm:["حد الاستضافة الحراري","Thermal hosting limit","kW",0],hosting:["سعة الاستضافة (الأدنى)","Hosting capacity (minimum)","kW",0],
+injCurrent:["تيار الحقن","Injection current","A",1],thermalLoad:["التحميل الحراري","Thermal loading","%",1],losses:["خسائر I²R (مبسّطة)","I²R losses (simplified)","kW",2],
+reverse:["تدفق عكسي؟","Reverse power flow?","",0],limiting:["العامل المحدِّد","Limiting factor","",0],
+saidi:["SAIDI","SAIDI","min",1],saifi:["SAIFI","SAIFI","",3],caidi:["CAIDI","CAIDI","h",2],ens:["طاقة غير مورّدة ENS","Energy not supplied (ENS)","kWh",0],
+availability:["التوافر السنوي التقريبي","Approx. annual availability","%",3],custMin:["دقائق-مشترك منقطعة","Customer-minutes interrupted","",0],
+annualLocal:["طاقة محلية سنوية (×٣٦٥)","Annual local energy (×365)","kWh",0],cashFlow:["تدفق نقدي سنوي صافٍ","Net annual cash flow","$/yr",0],
+npv:["NPV (مبسّط)","NPV (simplified)","$",0],payback:["الاسترداد البسيط","Simple payback","yr",2],lcoe:["LCOE-lite (مبسّط)","LCOE-lite (simplified)","$/kWh",4],crf:["CRF","CRF","",4],
+csvRows:["صفوف CSV المقبولة","Accepted CSV rows","",0],csvPeak:["ذروة حمل CSV","CSV load peak","kW",1],csvEnergy:["طاقة حمل CSV","CSV load energy","kWh",0],csvPvEnergy:["طاقة pv_kW في CSV","CSV pv_kW energy","kWh",0]
+};
+const KPIS=["peak","energy","loadFactor","renFrac","selfSuff","unmet","curtailed","cycles","dieselL","co2","shaved","dfSs","saidi","npv"];
+let lang="ar", source="synthetic", csvProfile=null, csvStats=null, csvStatusState=null, csvErrorState=null, pendingSample=false;
+let last=null, logEntries=[], chartPrev=null, chartAnim=null;
+const fmtCache={};
+function fmt(v,d){ if(v===null||v===undefined||!Number.isFinite(v))return "—";
+ if(v!==0&&(Math.abs(v)>=1e12||Math.abs(v)<0.0005))return v.toExponential(3);
+ const key=d; if(!fmtCache[key])fmtCache[key]=new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ return fmtCache[key].format(v); }
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;}
+function rLabel(k){const r=R[k];return r?(lang==="ar"?r[0]:r[1]):k;}
+function sourceText(src,hasPv){src=src||source;
+ if(hasPv===undefined)hasPv=!!(csvProfile&&csvProfile.pv);
+ let s=src==="user-csv"?t("srcUserCsv"):src==="synthetic-csv"?t("srcSampleCsv"):t("srcSynthetic");
+ if(hasPv)s+=t("srcPvCsv"); return s;}
+function pvSourceText(){if(csvProfile&&csvProfile.pv)return source==="synthetic-csv"?t("srcPvCsvSample"):t("srcPvCsvUser");
+ return t("srcPvShape");}
+function dispatchSourceText(){return sourceText()+" + "+pvSourceText()+" + "+t("srcWindShape");}
+function addLog(key){const now=new Date();const time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+ logEntries.unshift({time,key}); if(logEntries.length>30)logEntries.pop(); renderLog();}
+function renderLog(){const el=$("eventLog"); if(!el)return; el.innerHTML=logEntries.map(e=>"<div><time>"+e.time+"</time> · "+escapeHtml(t(e.key))+"</div>").join("");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+/* Input specs: id -> [min,max,integer,minExclusive] */
+const SPECS={
+peakKw:[0,1e6,0,1],baseKw:[0,1e6,0,0],
+pvKw:[0,1e6,0,0],windKw:[0,1e6,0,0],windCfMean:[0,1,0,0],windCfAmp:[0,1,0,0],battKwh:[0,1e7,0,0],battChKw:[0,1e6,0,0],battDisKw:[0,1e6,0,0],
+effCh:[0,100,0,1],effDis:[0,100,0,1],socMin:[0,100,0,0],socMax:[0,100,0,0],socInit:[0,100,0,0],dieselKw:[0,1e6,0,0],fuelPerKwh:[0,5,0,0],co2PerL:[0,10,0,0],gridImpKw:[0,1e6,0,0],gridExpKw:[0,1e6,0,0],
+shiftPct:[0,100,0,0],peakStart:[0,23,1,0],peakEnd:[1,24,1,0],valleyStart:[0,23,1,0],valleyEnd:[1,24,1,0],demandCharge:[0,1e5,0,0],
+f0:[10,100,0,0],distMw:[0,1e5,0,0],inertiaH:[0.1,30,0,0],droopPct:[0,20,0,1],respMw:[0.1,1e6,0,0],sysMva:[1,1e7,0,0],govDelay:[0,60,0,0],freqLimit:[0.01,5,0,0],
+feederKv:[0.1,1000,0,0],rOhmKm:[0,10,0,0],xOhmKm:[0,10,0,0],lengthKm:[0,1000,0,0],pvInjKw:[0,1e6,0,0],pf:[0.1,1,0,0],voltLimitPct:[0,50,0,1],ampacity:[1,1e5,0,0],feederLoadKw:[0,1e6,0,0],
+totalCust:[0,1e9,1,1],kwPerCust:[0,1000,0,0],evC1:[0,1e9,1,0],evD1:[0,8760,0,0],evC2:[0,1e9,1,0],evD2:[0,8760,0,0],evC3:[0,1e9,1,0],evD3:[0,8760,0,0],evC4:[0,1e9,1,0],evD4:[0,8760,0,0],
+capex:[0,1e12,0,0],opex:[0,1e11,0,0],priceKwh:[0,1000,0,0],exportPrice:[0,1000,0,0],dieselPrice:[0,1000,0,0],lifeYr:[1,60,1,0],discountPct:[0,50,0,0]
+};
+const FIELD_LABEL={peakKw:"inPeak",baseKw:"inBase",pvKw:"inPv",windKw:"inWind",windCfMean:"inWindCf",windCfAmp:"inWindAmp",
+battKwh:"inBattKwh",battChKw:"inBattCh",battDisKw:"inBattDis",effCh:"inEffCh",effDis:"inEffDis",socMin:"inSocMin",socMax:"inSocMax",
+socInit:"inSocInit",dieselKw:"inDiesel",fuelPerKwh:"inFuel",co2PerL:"inCo2",gridImpKw:"inGridImp",gridExpKw:"inGridExp",
+shiftPct:"inShift",peakStart:"inPeakStart",peakEnd:"inPeakEnd",valleyStart:"inValleyStart",valleyEnd:"inValleyEnd",demandCharge:"inDemandCharge",
+f0:"inF0",distMw:"inDist",inertiaH:"inH",droopPct:"inDroop",respMw:"inResp",sysMva:"inSysMva",govDelay:"inGovDelay",freqLimit:"inFreqLimit",
+feederKv:"inFeederKv",rOhmKm:"inROhm",xOhmKm:"inXOhm",lengthKm:"inLength",pvInjKw:"inPvInj",pf:"inPf",voltLimitPct:"inVoltLimit",
+ampacity:"inAmpacity",feederLoadKw:"inFeederLoad",totalCust:"inTotalCust",kwPerCust:"inKwCust",
+evC1:"ev1c",evD1:"ev1d",evC2:"ev2c",evD2:"ev2d",evC3:"ev3c",evD3:"ev3d",evC4:"ev4c",evD4:"ev4d",
+capex:"inCapex",opex:"inOpex",priceKwh:"inPrice",exportPrice:"inExpPrice",dieselPrice:"inDieselPrice",lifeYr:"inLife",discountPct:"inDiscount"};
+function fieldLabel(id){const k=FIELD_LABEL[id];return k?t(k):id;}
+function readInputs(ids){const vals={},errors=[];
+ for(const id of ids){const el=$(id);const raw=el?String(el.value).trim():"";const v=Number(raw);const sp=SPECS[id];
+  if(raw===""||!Number.isFinite(v)){errors.push({id,kind:"notNumber"});continue;}
+  if(sp){const[mn,mx,intg,excl]=sp;
+   if(intg&&!Number.isInteger(v))errors.push({id,kind:"mustInt"});
+   else if(v<mn||v>mx||(excl&&v===mn))errors.push({id,kind:"range",min:mn,max:mx,excl:!!excl});
+   else vals[id]=v;
+  }else vals[id]=v;}
+ return{vals,errors};}
+function renderError(e){
+ if(typeof e==="string")return e;
+ if(e.id){const lab=fieldLabel(e.id);
+  if(e.kind==="mustInt")return lab+": "+t("mustInt");
+  if(e.kind==="range")return lab+": "+t("mustRange")+" "+(e.excl?"(":"[")+e.min+" … "+e.max+"]";
+  return lab+": "+t("notNumber");}
+ let msg=t(e.key);
+ if(e.params)for(const k in e.params){const v=e.params[k];
+  msg=msg.split("{"+k+"}").join(v&&typeof v==="object"&&v.label?fieldLabel(v.label):String(v));}
+ return msg;}
+function markInvalid(errors){for(const e of errors||[]){
+  const ids=e&&typeof e==="object"?(e.fields||(e.id?[e.id]:[])):[];
+  for(const id of ids){const el=$(id);if(el)el.setAttribute("aria-invalid","true");}}}
+function showErr(id,errors){const el=$(id); if(!el)return;
+ if(errors&&errors.length){markInvalid(errors);
+  el.textContent=t("invalidHead")+"\n"+errors.map(renderError).join("\n");el.classList.add("show");}
+ else{el.textContent="";el.classList.remove("show");}}
+function metricsFinite(out,keys){return keys.every(k=>{const v=out.metrics[k];
+ return v===null||v===undefined||Number.isFinite(v);});}
+function outCards(elId,items){const el=$(elId); if(!el)return;
+ el.innerHTML=items.map(it=>{const r=R[it.k]||["","",it.u||"",2];const d=it.d!==undefined?it.d:r[3];
+  const val=(typeof it.v==="string")?escapeHtml(it.v):fmt(it.v,d);
+  return '<div class="out"><div class="k">'+escapeHtml(rLabel(it.k))+'</div><div class="v">'+val+' <span class="u">'+escapeHtml(it.u!==undefined?it.u:r[2])+'</span></div></div>';}).join("");}
+function setStatus(afterId,text){let el=$(afterId+"Status");
+ if(!el){el=document.createElement("p");el.className="status";el.id=afterId+"Status";el.setAttribute("aria-live","polite");
+  const ref=$(afterId); if(ref&&ref.parentNode)ref.parentNode.insertBefore(el,ref.nextSibling);}
+ el.textContent=text||"";}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function solarShape(h){return h>=6&&h<18?Math.pow(Math.max(0,Math.sin(Math.PI*((h+0.5)-6)/12)),1.35):0;}
+
+function computeAll(){
+ document.querySelectorAll("[aria-invalid]").forEach(el=>el.removeAttribute("aria-invalid"));
+ const out={valid:{},metrics:{},hourly:null};
+ /* --- Module 1: load profile --- */
+ let load=null,labels=null;
+ if(csvProfile){load=csvProfile.load.slice();labels=csvProfile.labels.slice();out.valid.m1=true;showErr("err1",[]);}
+ else{const r=readInputs(["peakKw","baseKw"]);const errs=r.errors.slice();
+  if(!errs.length&&r.vals.baseKw>r.vals.peakKw)errs.push({key:"errBasePeak",fields:["baseKw","peakKw"]});
+  const shape=SHAPES[$("shapePreset").value]||SHAPES.residential;
+  if(errs.length){out.valid.m1=false;showErr("err1",errs);$("res1").innerHTML="";}
+  else{out.valid.m1=true;showErr("err1",[]);
+   load=shape.map(s=>r.vals.baseKw+(r.vals.peakKw-r.vals.baseKw)*s);
+   labels=load.map((_,h)=>String(h).padStart(2,"0")+":00");}}
+ if(load){const energy=sum(load),peak=Math.max(...load),avg=energy/24;
+  out.load=load;out.labels=labels;
+  Object.assign(out.metrics,{peak,energy,avgLoad:avg,minLoad:Math.min(...load),
+   loadFactor:peak>0?avg/peak*100:0,peakAvg:avg>0?peak/avg:0,peakHour:load.indexOf(peak)});
+  outCards("res1",[{k:"peak",v:peak},{k:"energy",v:energy},{k:"avgLoad",v:avg},{k:"minLoad",v:out.metrics.minLoad},
+   {k:"loadFactor",v:out.metrics.loadFactor},{k:"peakAvg",v:out.metrics.peakAvg},{k:"peakHour",v:out.metrics.peakHour}]);}
+ /* --- Module 2: dispatch --- */
+ const islanded=!!($("islanded")&&$("islanded").checked);
+ const dIds=["windKw","windCfMean","windCfAmp","battKwh","battChKw","battDisKw","effCh","effDis","socMin","socMax","socInit","dieselKw","fuelPerKwh","co2PerL"];
+ if(!islanded)dIds.push("gridImpKw","gridExpKw");
+ if(!(csvProfile&&csvProfile.pv))dIds.unshift("pvKw");
+ const dr=readInputs(dIds);const dErrs=dr.errors.slice();const dv=dr.vals;
+ if(islanded){dv.gridImpKw=0;dv.gridExpKw=0;}
+ if(!dErrs.length){
+  if(dv.socMin>=dv.socMax)dErrs.push({key:"errSocOrder",fields:["socMin","socMax"]});
+  if(dv.socInit<dv.socMin||dv.socInit>dv.socMax)dErrs.push({key:"errSocInit",fields:["socInit","socMin","socMax"]});}
+ if(!load||dErrs.length){out.valid.m2=false;showErr("err2",dErrs.length?dErrs:[t("noData")]);$("res2").innerHTML="";setStatus("res2","");
+  $("hourlyBody").innerHTML="";renderHourlyHead();}
+ else{out.valid.m2=true;showErr("err2",[]);
+  const pv=csvProfile&&csvProfile.pv?csvProfile.pv.slice():load.map((_,h)=>dv.pvKw*solarShape(h));
+  const wind=load.map((_,h)=>dv.windKw*Math.min(1,Math.max(0,dv.windCfMean+dv.windCfAmp*Math.sin(2*Math.PI*(h-3)/24))));
+  const impLim=islanded?0:dv.gridImpKw,expLim=islanded?0:dv.gridExpKw;
+  const effCh=dv.effCh/100,effDis=dv.effDis/100;
+  let soc=dv.socInit/100;const socMin=dv.socMin/100,socMax=dv.socMax/100;
+  const rows=[];let imp=0,exp=0,curt=0,unmet=0,diesel=0,chg=0,dis=0,maxImp=0;
+  for(let h=0;h<24;h++){const ren=pv[h]+wind[h];let net=load[h]-ren;
+   let c=0,di=0,gI=0,gE=0,cu=0,ds=0,un=0;
+   if(net<0){let sur=-net;
+    if(dv.battKwh>0)c=Math.min(sur,dv.battChKw,Math.max(0,(socMax-soc)*dv.battKwh/effCh));
+    soc+=dv.battKwh>0?c*effCh/dv.battKwh:0;sur-=c;
+    gE=Math.min(sur,expLim);sur-=gE;cu=sur;}
+   else{if(dv.battKwh>0)di=Math.min(net,dv.battDisKw,Math.max(0,(soc-socMin)*dv.battKwh*effDis));
+    soc-=dv.battKwh>0?di/(effDis*dv.battKwh):0;net-=di;
+    gI=Math.min(net,impLim);net-=gI;
+    ds=Math.min(net,dv.dieselKw);net-=ds;un=net;}
+   soc=Math.min(1,Math.max(0,soc));
+   imp+=gI;exp+=gE;curt+=cu;unmet+=un;diesel+=ds;chg+=c;dis+=di;maxImp=Math.max(maxImp,gI);
+   rows.push({h,label:labels[h],load:load[h],pv:pv[h],wind:wind[h],ren,battNet:di-c,charge:c,discharge:di,gridImp:gI,gridExp:gE,curtail:cu,diesel:ds,unmet:un,soc:soc*100});}
+  const pvE=sum(pv),windE=sum(wind),renE=pvE+windE,loadE=out.metrics.energy;
+  const dieselL=diesel*dv.fuelPerKwh;
+  Object.assign(out.metrics,{pvEnergy:pvE,windEnergy:windE,renGen:renE,
+   renFrac:loadE>0?Math.min(100,Math.max(0,(renE-curt-exp)/loadE*100)):0,
+   selfSuff:loadE>0?Math.max(0,(loadE-unmet-imp)/loadE*100):0,
+   gridImpE:imp,gridExpE:exp,curtailed:curt,unmet,served:loadE-unmet,dieselE:diesel,dieselL,co2:dieselL*dv.co2PerL,
+   battChE:chg,battDisE:dis,cycles:dv.battKwh>0?dis/dv.battKwh:0,socEnd:soc*100,maxImp});
+  out.hourly=rows;
+  if(!metricsFinite(out,["pvEnergy","windEnergy","renGen","renFrac","selfSuff","gridImpE","gridExpE","curtailed","unmet","served","dieselE","dieselL","co2","battChE","battDisE","cycles","socEnd","maxImp"])){
+   out.valid.m2=false;out.hourly=null;showErr("err2",[{key:"errNonFinite",fields:dIds}]);$("res2").innerHTML="";setStatus("res2","");
+   $("hourlyBody").innerHTML="";renderHourlyHead();}
+  else{
+  outCards("res2",["pvEnergy","windEnergy","renFrac","selfSuff","gridImpE","gridExpE","curtailed","unmet","dieselE","dieselL","co2","battChE","battDisE","cycles","socEnd","maxImp"].map(k=>({k,v:out.metrics[k]})));
+  const windMeanActual=dv.windKw>0?windE/(dv.windKw*24):dv.windCfMean;
+  const windClampMsg=(dv.windKw>0&&Math.abs(windMeanActual-dv.windCfMean)>0.001)?
+   t("stWindClamp").replace("{entered}",fmt(dv.windCfMean,3)).replace("{actual}",fmt(windMeanActual,3)):"";
+  setStatus("res2",[islanded?t("stIsland"):"",unmet>1e-9?t("stUnmet"):"",windClampMsg].filter(Boolean).join(" "));
+  renderHourly(rows);}}
+ /* --- Module 3: demand response --- */
+ const rr=readInputs(["shiftPct","peakStart","peakEnd","valleyStart","valleyEnd","demandCharge"]);const rErrs=rr.errors.slice();const rv=rr.vals;
+ if(!rErrs.length){if(rv.peakStart>=rv.peakEnd)rErrs.push({key:"errPeakWindow",fields:["peakStart","peakEnd"]});
+  if(rv.valleyStart>=rv.valleyEnd)rErrs.push({key:"errValleyWindow",fields:["valleyStart","valleyEnd"]});
+  if(rv.peakStart<rv.valleyEnd&&rv.valleyStart<rv.peakEnd)rErrs.push({key:"errWindowsOverlap",fields:["peakStart","peakEnd","valleyStart","valleyEnd"]});}
+ if(!load||rErrs.length){out.valid.m3=false;showErr("err3",rErrs.length?rErrs:[t("noData")]);$("res3").innerHTML="";setStatus("res3","");}
+ else{out.valid.m3=true;showErr("err3",[]);
+  const after=load.slice();let shifted=0;
+  for(let h=rv.peakStart;h<rv.peakEnd;h++){const s=load[h]*rv.shiftPct/100;after[h]-=s;shifted+=s;}
+  const nValley=rv.valleyEnd-rv.valleyStart;
+  for(let h=rv.valleyStart;h<rv.valleyEnd;h++)after[h]+=shifted/nValley;
+  const peakBefore=Math.max(...load),peakAfter=Math.max(...after),shaved=peakBefore-peakAfter;
+  Object.assign(out.metrics,{shifted,peakBefore,peakAfter,shaved,saveMonth:shaved*rv.demandCharge,saveYear:shaved*rv.demandCharge*12});
+  out.drAfter=after;
+  if(!metricsFinite(out,["shifted","peakBefore","peakAfter","shaved","saveMonth","saveYear"])){
+   out.valid.m3=false;showErr("err3",[{key:"errNonFinite",fields:["shiftPct","demandCharge"]}]);$("res3").innerHTML="";setStatus("res3","");}
+  else{outCards("res3",["shifted","peakBefore","peakAfter","shaved","saveMonth","saveYear"].map(k=>({k,v:out.metrics[k]})));
+   setStatus("res3",shaved<0?t("stDrNewPeak"):"");}}
+ /* --- Module 4: frequency --- */
+ const fr=readInputs(["f0","distMw","inertiaH","droopPct","respMw","sysMva","govDelay","freqLimit"]);
+ if(fr.errors.length){out.valid.m4=false;showErr("err4",fr.errors);$("res4").innerHTML="";setStatus("res4","");}
+ else{out.valid.m4=true;showErr("err4",[]);const v=fr.vals,Rd=v.droopPct/100;
+  const dfSs=-Rd*v.f0*v.distMw/v.respMw;
+  const rocof=-v.f0*v.distMw/(2*v.inertiaH*v.sysMva);
+  const nadir=-Math.max(Math.abs(rocof)*v.govDelay,Math.abs(dfSs));
+  Object.assign(out.metrics,{dfSs,rocof,nadir,fSs:v.f0+dfSs,fNadir:v.f0+nadir,respReq:Rd*v.f0*v.distMw/v.freqLimit});
+  if(!metricsFinite(out,["dfSs","rocof","nadir","fSs","fNadir","respReq"])){
+   out.valid.m4=false;showErr("err4",[{key:"errNonFinite",fields:["inertiaH","respMw","sysMva","freqLimit"]}]);$("res4").innerHTML="";setStatus("res4","");}
+  else{outCards("res4",["dfSs","rocof","nadir","fSs","fNadir","respReq"].map(k=>({k,v:out.metrics[k]})));
+   const ssBad=Math.abs(dfSs)>v.freqLimit,nadirBad=Math.abs(nadir)>v.freqLimit;
+   setStatus("res4",ssBad&&nadirBad?t("stFreqBothBad"):ssBad?t("stFreqSsBad"):nadirBad?t("stFreqNadirBad"):t("stFreqOk"));}}
+ /* --- Module 5: feeder --- */
+ const qMode=$("qMode").value;
+ const eIds=["feederKv","rOhmKm","xOhmKm","lengthKm","pvInjKw","voltLimitPct","ampacity","feederLoadKw"];
+ if(qMode!=="unity")eIds.splice(5,0,"pf");
+ const er=readInputs(eIds);
+ if(er.errors.length){out.valid.m5=false;showErr("err5",er.errors);$("res5").innerHTML="";setStatus("res5","");}
+ else{out.valid.m5=true;showErr("err5",[]);const v=er.vals;if(qMode==="unity")v.pf=1;
+  const Rt=v.rOhmKm*v.lengthKm,Xt=v.xOhmKm*v.lengthKm;
+  const tanPhi=qMode==="unity"?0:Math.tan(Math.acos(Math.min(1,v.pf)))*(qMode==="absorb"?-1:1);
+  const Pmw=v.pvInjKw/1000,Qmvar=Pmw*tanPhi;
+  const dV=(Rt*Pmw+Xt*Qmvar)/v.feederKv;
+  const denom=Rt+Xt*tanPhi;
+  const hostVolt=denom>1e-12?(v.voltLimitPct/100*v.feederKv)*v.feederKv/denom*1000:Infinity;
+  const hostTherm=Math.sqrt(3)*v.feederKv*v.ampacity*(qMode==="unity"?1:v.pf);
+  const hosting=Math.min(hostVolt,hostTherm);
+  const current=v.pvInjKw/(Math.sqrt(3)*v.feederKv*(qMode==="unity"?1:v.pf));
+  Object.assign(out.metrics,{dV,dVPct:dV/v.feederKv*100,hostVolt:Number.isFinite(hostVolt)?hostVolt:null,hostTherm,hosting,
+   injCurrent:current,thermalLoad:current/v.ampacity*100,losses:3*current*current*Rt/1000});
+  out.reverse=v.pvInjKw>v.feederLoadKw;
+  out.limiting=hostVolt<=hostTherm?"limitVoltage":"limitThermal";
+  if(!metricsFinite(out,["dV","dVPct","hostVolt","hostTherm","hosting","injCurrent","thermalLoad","losses"])){
+   out.valid.m5=false;showErr("err5",[{key:"errNonFinite",fields:eIds}]);$("res5").innerHTML="";setStatus("res5","");}
+  else{outCards("res5",[{k:"dV",v:out.metrics.dV},{k:"dVPct",v:out.metrics.dVPct},
+   {k:"hostVolt",v:Number.isFinite(hostVolt)?hostVolt:t("notVoltLimited")},{k:"hostTherm",v:hostTherm},{k:"hosting",v:hosting},
+   {k:"injCurrent",v:current},{k:"thermalLoad",v:out.metrics.thermalLoad},{k:"losses",v:out.metrics.losses},
+   {k:"reverse",v:out.reverse?t("yes"):t("no")},{k:"limiting",v:t(out.limiting)}]);
+   setStatus("res5",t("stFeederGross"));}}
+ /* --- Module 6: reliability --- */
+ const lr=readInputs(["totalCust","kwPerCust","evC1","evD1","evC2","evD2","evC3","evD3","evC4","evD4"]);const lErrs=lr.errors.slice();const lv=lr.vals;
+ if(!lErrs.length){for(let i=1;i<=4;i++)if(lv["evC"+i]>lv.totalCust)
+   lErrs.push({key:"errEvCust",params:{f:{label:"evC"+i}},fields:["evC"+i,"totalCust"]});
+  let aggCustHours=0;for(let i=1;i<=4;i++)aggCustHours+=lv["evC"+i]*lv["evD"+i];
+  if(aggCustHours>8760*lv.totalCust)
+   lErrs.push({key:"errRelAgg",fields:["totalCust","evC1","evD1","evC2","evD2","evC3","evD3","evC4","evD4"]});}
+ if(lErrs.length){out.valid.m6=false;showErr("err6",lErrs);$("res6").innerHTML="";setStatus("res6","");}
+ else{out.valid.m6=true;showErr("err6",[]);
+  let custHours=0,custInt=0;
+  for(let i=1;i<=4;i++){custHours+=lv["evC"+i]*lv["evD"+i];custInt+=lv["evC"+i];}
+  const saidiH=custHours/lv.totalCust,saifi=custInt/lv.totalCust;
+  Object.assign(out.metrics,{saidi:saidiH*60,saifi,caidi:saifi>0?saidiH/saifi:null,ens:custHours*lv.kwPerCust,
+   availability:(8760-saidiH)/8760*100,custMin:custHours*60});
+  if(!metricsFinite(out,["saidi","saifi","caidi","ens","availability","custMin"])){
+   out.valid.m6=false;showErr("err6",[{key:"errNonFinite",fields:["totalCust","kwPerCust"]}]);$("res6").innerHTML="";setStatus("res6","");}
+  else{outCards("res6",["saidi","saifi","caidi","ens","availability","custMin"].map(k=>({k,v:out.metrics[k]})));
+   setStatus("res6",saifi===0?t("stCaidi"):"");}}
+ /* --- Module 7: economics --- */
+ const cr=readInputs(["capex","opex","priceKwh","exportPrice","dieselPrice","lifeYr","discountPct"]);
+ if(!out.valid.m2||cr.errors.length){out.valid.m7=false;showErr("err7",cr.errors.length?cr.errors:[t("noData")]);$("res7").innerHTML="";setStatus("res7","");}
+ else{out.valid.m7=true;showErr("err7",[]);const v=cr.vals,m=out.metrics;
+  const localDaily=m.energy-m.gridImpE-m.unmet;
+  const drSaving=out.valid.m3?m.saveYear:0;
+  const fuelCostYr=m.dieselL*365*v.dieselPrice;
+  const cashFlow=365*(localDaily*v.priceKwh+m.gridExpE*v.exportPrice)+drSaving-v.opex-fuelCostYr;
+  const r=v.discountPct/100,n=v.lifeYr;
+  const annuity=r===0?n:-Math.expm1(-n*Math.log1p(r))/r;
+  const crf=r===0?1/n:r/( -Math.expm1(-n*Math.log1p(r)) );
+  const servedYr=m.served*365;
+  const netGridCostYr=365*(m.gridImpE*v.priceKwh-m.gridExpE*v.exportPrice);
+  Object.assign(out.metrics,{annualLocal:localDaily*365,cashFlow,npv:-v.capex+cashFlow*annuity,
+   payback:cashFlow>0?v.capex/cashFlow:null,crf,
+   lcoe:servedYr>0?(v.capex*crf+v.opex+fuelCostYr+netGridCostYr)/servedYr:null});
+  if(!metricsFinite(out,["annualLocal","cashFlow","npv","payback","lcoe","crf"])){
+   out.valid.m7=false;showErr("err7",[{key:"errNonFinite",fields:["capex","opex","priceKwh","exportPrice","dieselPrice","lifeYr","discountPct"]}]);$("res7").innerHTML="";setStatus("res7","");}
+  else{outCards("res7",["annualLocal","cashFlow","npv","payback","lcoe","crf"].map(k=>({k,v:out.metrics[k]})));
+   setStatus("res7",[cashFlow>0?"":t("stNoPayback"),servedYr>0?"":t("stLcoeNull"),
+    out.valid.m3?"":t("stDrExcluded")].filter(Boolean).join(" "));}}
+ last=out;
+ renderKpis(out);renderSource();drawCharts(out);
+ return out;
+}
+function renderSource(){$("sourceLabel").textContent=sourceText();
+ const csvOn=!!csvProfile;
+ ["peakKw","baseKw","shapePreset"].forEach(id=>{const el=$(id);if(el)el.disabled=csvOn;});
+ const pvEl=$("pvKw"); if(pvEl)pvEl.disabled=!!(csvProfile&&csvProfile.pv);
+ const islandedNow=!!($("islanded")&&$("islanded").checked);
+ ["gridImpKw","gridExpKw"].forEach(id=>{const el=$(id);if(el)el.disabled=islandedNow;});
+ const pfEl=$("pf"); if(pfEl)pfEl.disabled=($("qMode")&&$("qMode").value==="unity");}
+function renderKpis(out){const grid=$("kpiGrid");
+ if(!grid.children.length){grid.innerHTML=KPIS.map(k=>'<div class="kpi"><div class="k" id="kpiK-'+k+'"></div><div class="v" id="kpiV-'+k+'">—</div><div class="u" id="kpiU-'+k+'"></div></div>').join("");}
+ for(const k of KPIS){const r=R[k];$("kpiK-"+k).textContent=rLabel(k);$("kpiU-"+k).textContent=r[2];
+  const v=out.metrics[k];$("kpiV-"+k).textContent=(v===undefined||v===null)?"—":fmt(v,r[3]);}
+ const m=out.metrics,cs=$("chartSummary");
+ if(out.valid.m2)cs.textContent=t("chartSummary").replace("{peak}",fmt(m.peak,1)).replace("{energy}",fmt(m.energy,0))
+  .replace("{ren}",fmt(m.renFrac,1)).replace("{self}",fmt(m.selfSuff,1)).replace("{unmet}",fmt(m.unmet,1));
+ else cs.textContent=t("noData");}
+function renderHourlyHead(){const head=["thHour","thLoad","thPv","thWind","thBatt","thImp","thExp","thDiesel","thCurtail","thUnmet","thSoc"];
+ const el=$("hourlyHead");if(el)el.innerHTML=head.map(k=>"<th>"+escapeHtml(t(k))+"</th>").join("");}
+function renderHourly(rows){renderHourlyHead();
+ $("hourlyBody").innerHTML=rows.map(r=>"<tr><td>"+escapeHtml(r.label)+"</td><td>"+fmt(r.load,1)+"</td><td>"+fmt(r.pv,1)+"</td><td>"+fmt(r.wind,1)+"</td><td>"+fmt(r.battNet,1)+"</td><td>"+fmt(r.gridImp,1)+"</td><td>"+fmt(r.gridExp,1)+"</td><td>"+fmt(r.diesel,1)+"</td><td>"+fmt(r.curtail,1)+"</td><td>"+fmt(r.unmet,1)+"</td><td>"+fmt(r.soc,1)+"</td></tr>").join("");}
+/* Charts with animated transition from previous data */
+function drawLineChart(canvas,series,ymaxFixed){
+ const ctx=canvas.getContext&&canvas.getContext("2d"); if(!ctx)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ const W=canvas.clientWidth||320,H=canvas.clientHeight||220;
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const padL=44,padR=10,padT=12,padB=26,pw=W-padL-padR,ph=H-padT-padB;
+ let ymax=ymaxFixed||0;
+ if(!ymaxFixed){for(const s of series)for(const v of s.data)ymax=Math.max(ymax,v);
+  ymax=ymax>0?ymax*1.12:1;}
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=padT+ph-ph*i/4;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+pw,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(fmt(ymax*i/4,ymax<10?1:0),padL-6,y+4);}
+ ctx.textAlign="center";
+ [0,6,12,18,23].forEach(h=>{ctx.fillText(String(h).padStart(2,"0"),padL+pw*h/23,H-8);});
+ for(const s of series){ctx.strokeStyle=s.color;ctx.lineWidth=2.4;ctx.beginPath();
+  s.data.forEach((v,h)=>{const x=padL+pw*h/23,y=padT+ph-Math.min(1,Math.max(0,v/ymax))*ph;
+   if(h===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+  ctx.stroke();
+  if(s.fill){ctx.lineTo(padL+pw,padT+ph);ctx.lineTo(padL,padT+ph);ctx.closePath();
+   ctx.fillStyle=s.fill;ctx.fill();}}}
+function drawCharts(out){
+ const c1=$("chartProfile"),c2=$("chartSoc"); if(!c1||!c2)return;
+ if(!out.valid.m2||!out.hourly){chartPrev=null;
+  if(chartAnim){cancelAnimationFrame(chartAnim);chartAnim=null;}
+  [c1,c2].forEach(c=>{const ctx=c.getContext&&c.getContext("2d");if(!ctx)return;
+   const W=c.clientWidth||320,H=c.clientHeight||220,dpr=Math.min(2,window.devicePixelRatio||1);
+   if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+   ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText(t("noData"),W/2,H/2);});
+  return;}
+ const target={load:out.hourly.map(r=>r.load),ren:out.hourly.map(r=>r.ren),imp:out.hourly.map(r=>r.gridImp),soc:out.hourly.map(r=>r.soc)};
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const from=chartPrev||{load:target.load.map(()=>0),ren:target.ren.map(()=>0),imp:target.imp.map(()=>0),soc:target.soc.map(()=>0)};
+ chartPrev=target;
+ const render=p=>{const mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*p);
+  drawLineChart(c1,[{data:mix(from.ren,target.ren),color:"#34d399",fill:"rgba(52,211,153,.18)"},
+   {data:mix(from.load,target.load),color:"#fbbf24"},{data:mix(from.imp,target.imp),color:"#a78bfa"}]);
+  drawLineChart(c2,[{data:mix(from.soc,target.soc),color:"#7dd3fc",fill:"rgba(125,211,252,.16)"}],100);};
+ if(reduced||typeof requestAnimationFrame!=="function"){render(1);return;}
+ if(chartAnim)cancelAnimationFrame(chartAnim);
+ const t0=performance.now();
+ const step=now=>{const p=Math.min(1,(now-t0)/600);render(1-Math.pow(1-p,3));
+  if(p<1)chartAnim=requestAnimationFrame(step);else chartAnim=null;};
+ chartAnim=requestAnimationFrame(step);}
+
+/* --- Strict CSV (section 8) --- */
+function parseCsvLine(line,lineNo,errors){
+ const fields=[];let i=0;
+ while(i<=line.length){let field="";
+  if(line[i]==='"'){i++;let closed=false;
+   while(i<line.length){if(line[i]==='"'){if(line[i+1]==='"'){field+='"';i+=2;}else{closed=true;i++;break;}}
+    else{field+=line[i];i++;}}
+   if(!closed){errors.push({key:"csvErrUnterminated",params:{line:lineNo}});return null;}
+   if(i<line.length&&line[i]!==","){errors.push({key:"csvErrAfterQuote",params:{line:lineNo}});return null;}}
+  else{while(i<line.length&&line[i]!==","){if(line[i]==='"'){errors.push({key:"csvErrStrayQuote",params:{line:lineNo}});return null;}
+    field+=line[i];i++;}}
+  fields.push(field);
+  if(i>=line.length)break;
+  i++; /* skip comma */
+  if(i>line.length)break;
+  if(i===line.length){fields.push("");break;}}
+ return fields;}
+function strictNumber(s,lineNo,errors){
+ if(!/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s)){errors.push({key:"csvErrNotStrict",params:{line:lineNo,value:s.slice(0,40)}});return null;}
+ const v=Number(s);
+ if(!Number.isFinite(v)){errors.push({key:"csvErrNonFinite",params:{line:lineNo,value:s.slice(0,40)}});return null;}
+ if(v===0&&/[1-9]/.test(s.split(/[eE]/)[0])){errors.push({key:"csvErrUnderflow",params:{line:lineNo,value:s.slice(0,40)}});return null;}
+ if(v<0){errors.push({key:"csvErrNegative",params:{line:lineNo,value:s.slice(0,40)}});return null;}
+ if(v>1e6){errors.push({key:"csvErrAboveCap",params:{line:lineNo,value:s.slice(0,40)}});return null;}
+ return v;}
+function parseStrictCsv(text){
+ const errors=[];
+ if(typeof text==="string"&&text.length>1048576)return{errors:[{key:"csvTooBig"}]};
+ if(typeof text!=="string"||text.trim()==="")return{errors:[{key:"csvErrEmpty"}]};
+ let body=text;
+ if(body.charCodeAt(0)===0xFEFF)body=body.slice(1);
+ const lines=body.split(/\r\n|\n|\r/);
+ if(lines.length&&lines[lines.length-1]==="")lines.pop();
+ lines.forEach((ln,i)=>{if(ln==="")errors.push({key:"csvErrBlank",params:{line:i+1}});});
+ if(errors.length)return{errors:errors.slice(0,20)};
+ if(lines.length<2){errors.push({key:"csvErrHeaderRows"});return{errors};}
+ const header=parseCsvLine(lines[0],1,errors);
+ if(!header)return{errors};
+ const allowed=[["hour","load_kW"],["hour","load_kW","pv_kW"],["timestamp","load_kW"],["timestamp","load_kW","pv_kW"]];
+ const match=allowed.find(a=>a.length===header.length&&a.every((f,i)=>f===header[i]));
+ if(!match){errors.push({key:"csvErrBadHeader"});return{errors};}
+ const kind=header[0],hasPv=header.length===3;
+ if(lines.length-1!==24)errors.push({key:"csvErrRowCount",params:{n:lines.length-1}});
+ const load=[],pv=[],labels=[];let prevTs=null;
+ const n=Math.min(lines.length-1,24);
+ for(let r=0;r<n;r++){const lineNo=r+2;
+  const f=parseCsvLine(lines[r+1],lineNo,errors);
+  if(!f)continue;
+  if(f.length!==header.length){errors.push({key:"csvErrFieldCount",params:{line:lineNo,expected:header.length,got:f.length}});continue;}
+  if(f.some(x=>x!==x.trim())){errors.push({key:"csvErrStraySpaces",params:{line:lineNo}});continue;}
+  if(kind==="hour"){
+   if(!/^\d+$/.test(f[0])){errors.push({key:"csvErrHourInt",params:{line:lineNo}});continue;}
+   const h=Number(f[0]);
+   if(h!==r){errors.push({key:"csvErrHourSeq",params:{line:lineNo,r:r,h:h}});continue;}
+   labels.push(String(h).padStart(2,"0")+":00");}
+  else{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(f[0]);
+   if(!m){errors.push({key:"csvErrTsFormat",params:{line:lineNo}});continue;}
+   const[Y,Mo,D,H,Mi,S]=[+m[1],+m[2],+m[3],+m[4],+m[5],m[6]?+m[6]:0];
+   const ts=Date.UTC(Y,Mo-1,D,H,Mi,S);const dt=new Date(ts);
+   if(dt.getUTCFullYear()!==Y||dt.getUTCMonth()!==Mo-1||dt.getUTCDate()!==D||dt.getUTCHours()!==H||dt.getUTCMinutes()!==Mi||dt.getUTCSeconds()!==S){
+    errors.push({key:"csvErrTsInvalid",params:{line:lineNo}});continue;}
+   if(Mi!==0||S!==0){errors.push({key:"csvErrTsOnHour",params:{line:lineNo}});continue;}
+   if(prevTs!==null&&ts-prevTs!==3600000){errors.push({key:"csvErrTsConsecutive",params:{line:lineNo}});continue;}
+   prevTs=ts;labels.push(String(H).padStart(2,"0")+":00");}
+  const lv=strictNumber(f[1],lineNo,errors);if(lv===null)continue;
+  load.push(lv);
+  if(hasPv){const pvV=strictNumber(f[2],lineNo,errors);if(pvV===null)continue;pv.push(pvV);}}
+ if(errors.length)return{errors:errors.slice(0,20)};
+ if(load.length!==24||(hasPv&&pv.length!==24))return{errors:[{key:"csvErrIncomplete"}]};
+ return{errors:[],load,pv:hasPv?pv:null,labels,kind};}
+function renderCsvErrors(){const el=$("err8");if(!el)return;
+ if(csvErrorState&&csvErrorState.errors&&csvErrorState.errors.length){
+  if(csvErrorState.type==="validation"){markInvalid(csvErrorState.errors);
+   el.textContent=csvErrorState.errors.map(renderError).join("\n");}
+  else el.textContent=csvErrorState.errors.map(e=>{let msg=t(e.key);
+   if(e.params)for(const k in e.params)msg=msg.split("{"+k+"}").join(String(e.params[k]));
+   return msg;}).join("\n");
+  el.classList.add("show");}
+ else{el.textContent="";el.classList.remove("show");}}
+function renderCsvState(){
+ const st=$("csvStatus");
+ if(csvStatusState){let msg=t(csvStatusState.key);const pr=csvStatusState.params||{};
+  if(csvStatusState.key==="csvAccepted"){
+   msg=msg.replace("{kind}",t(pr.kind==="timestamp"?"csvKindTimestamp":"csvKindHour"))
+          .replace("{source}",sourceText(pr.source,pr.hasPv));}
+  else for(const k in pr)msg=msg.split("{"+k+"}").join(String(pr[k]));
+  st.textContent=msg;}
+ else st.textContent="";
+ renderCsvErrors();
+ if(csvStats)outCards("res8",[{k:"csvRows",v:24},{k:"csvPeak",v:csvStats.peak},{k:"csvEnergy",v:csvStats.energy},
+  {k:"csvPvEnergy",v:csvStats.pvEnergy===null?"—":csvStats.pvEnergy}]);
+ else $("res8").innerHTML="";}
+function analyzeCsv(){
+ const text=$("csvText").value;
+ if(!text||text.trim()===""){csvStatusState={key:"csvEmpty",params:{}};csvErrorState=null;renderCsvState();return false;}
+ if(text.length>1048576){csvStatusState={key:"csvTooBig",params:{}};csvErrorState=null;renderCsvState();addLog("logCsvBad");return false;}
+ const res=parseStrictCsv(text);
+ if(res.errors.length){csvStatusState={key:"csvRejected",params:{n:res.errors.length}};
+  csvErrorState={type:"csv",errors:res.errors};
+  renderCsvState();addLog("logCsvBad");return false;}
+ csvErrorState=null;
+ csvProfile={load:res.load,pv:res.pv,labels:res.labels};
+ source=pendingSample?"synthetic-csv":"user-csv";
+ csvStats={peak:Math.max(...res.load),energy:sum(res.load),pvEnergy:res.pv?sum(res.pv):null};
+ csvStatusState={key:"csvAccepted",params:{kind:res.kind,source:source,hasPv:!!res.pv}};
+ renderCsvState();computeAll();addLog("logCsvOk");return true;}
+function loadSample(){
+ const r=readInputs(["peakKw","baseKw","pvKw"]);const errs=r.errors.slice();
+ if(!errs.length&&r.vals.baseKw>r.vals.peakKw)errs.push({key:"errBasePeak",fields:["baseKw","peakKw"]});
+ if(errs.length){pendingSample=false;
+  csvStatusState={key:"sampleInvalid",params:{}};
+  csvErrorState={type:"validation",errors:errs};
+  renderCsvState();return;}
+ const peak=r.vals.peakKw,base=r.vals.baseKw,pvCap=r.vals.pvKw;
+ const shape=SHAPES[$("shapePreset").value]||SHAPES.residential;
+ let text="hour,load_kW,pv_kW\n";
+ for(let h=0;h<24;h++){const l=base+(peak-base)*shape[h];const pv=pvCap*solarShape(h);
+  text+=h+","+l.toFixed(2)+","+pv.toFixed(2)+"\n";}
+ $("csvText").value=text;pendingSample=true;
+ if(analyzeCsv())addLog("logSample");}
+function resetCsv(){
+ if(!csvProfile&&source==="synthetic"&&!$("csvText").value&&!csvStatusState&&!csvErrorState)return;
+ csvProfile=null;csvStats=null;csvStatusState=null;csvErrorState=null;source="synthetic";pendingSample=false;
+ $("csvText").value="";renderCsvState();computeAll();addLog("logReset");}
+/* --- Export --- */
+function exportRows(){
+ if(!last||!last.valid.m2)return null;
+ const m=last.metrics,src=sourceText(),disp=dispatchSourceText(),pvSrc=pvSourceText(),
+  windSrc=t("srcWindShape"),inp=lang==="ar"?"مدخلات المستخدم":"user inputs",
+  drSrc=src+" + "+t("srcTariff"),econSrc=disp+" + "+t("srcEconInputs");
+ const defs=[["peak",src],["energy",src],["avgLoad",src],["loadFactor",src],["pvEnergy",pvSrc],["windEnergy",windSrc],["renFrac",disp],
+ ["selfSuff",disp],["gridImpE",disp],["gridExpE",disp],["curtailed",disp],["unmet",disp],["dieselE",disp],["dieselL",disp],["co2",disp],
+ ["battChE",disp],["battDisE",disp],["cycles",disp],["socEnd",disp],["shifted",src],["peakBefore",src],["peakAfter",src],["shaved",src],
+ ["saveMonth",drSrc],["saveYear",drSrc],["dfSs",inp],["rocof",inp],["nadir",inp],["dV",inp],["dVPct",inp],["hosting",inp],
+ ["thermalLoad",inp],["losses",inp],["saidi",inp],["saifi",inp],["caidi",inp],["ens",inp],["availability",inp],
+ ["cashFlow",econSrc],["npv",econSrc],["payback",econSrc],["lcoe",econSrc]];
+ const rows=[];
+ for(const[k,s]of defs){const v=m[k];if(v===undefined||v===null||!Number.isFinite(v))continue;
+  rows.push({metric:k,label_en:R[k][1],label_ar:R[k][0],value:Math.round(v*1e6)/1e6,unit:R[k][2],source:s});}
+ return rows;}
+function download(name,content,type){
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+ a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);addLog("logExport");}
+function csvEscape(s){if(typeof s==="number")return String(s);
+ s=String(s);if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;
+ return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportResults(kind){
+ const rows=exportRows();
+ if(!rows||!rows.length){$("chartSummary").textContent=t("exportUnavailable");return;}
+ if(kind==="json"){download("lab63-results.json",JSON.stringify({lab:"LAB 63 — Smart Grid & Microgrid Engineering Lab",
+  developer:"Developer Mortada",generatedAt:new Date().toISOString(),profileSource:sourceText(),
+  note:"Educational only; simplified models labelled in the lab.",metrics:rows},null,2),"application/json");}
+ else{let text="metric,label_en,label_ar,value,unit,source\n";
+  for(const r of rows)text+=[r.metric,r.label_en,r.label_ar,r.value,r.unit,r.source].map(csvEscape).join(",")+"\n";
+  download("lab63-results.csv","\uFEFF"+text,"text/csv;charset=utf-8");}}
+function exportHourly(){
+ if(!last||!last.valid.m2||!last.hourly){$("chartSummary").textContent=t("exportUnavailable");return;}
+ let text="hour,load_kW,pv_kW,wind_kW,battery_net_kW,grid_import_kW,grid_export_kW,diesel_kW,unmet_kW,curtailed_kW,soc_pct,source\n";
+ for(const r of last.hourly)text+=[r.label,r.load,r.pv,r.wind,r.battNet,r.gridImp,r.gridExp,r.diesel,r.unmet,r.curtail,r.soc]
+  .map(v=>typeof v==="number"?Math.round(v*1e6)/1e6:v).join(",")+","+csvEscape(sourceText())+"\n";
+ download("lab63-hourly-dispatch.csv","\uFEFF"+text,"text/csv;charset=utf-8");}
+
+/* --- Sabouna AI assistant --- */
+const SAB={history:[],busy:false,welcomed:false};
+const SAB_TEXT={
+ar:{welcome:"أهلاً! أنا صابونة AI. اسألني عن قيمك الحالية في هذا المختبر — الذروة، الكسر المتجدد، البطارية، SAIDI، NPV — أو عن طريقة الاستخدام، وأي سؤال عام أرسله لخدمة صابونة.",
+thinking:"صابونة تفكر…",unavailable:"عذراً، خدمة صابونة غير متاحة الآن. أسئلة هذا المختبر وقيمك الحالية أجيب عنها محلياً فوراً.",
+chips:["ما قيمي الحالية؟","اشرح الإرسال والبطارية","ما SAIDI وNPV عندي؟","كيف أستورد CSV؟"],
+identity:"أنا صابونة AI، مساعد هذا المختبر. صُنع هذا المختبر بواسطة المطور مرتضى / Developer Mortada ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS.",
+contact:"التواصل مع المطور مرتضى: إنستغرام @hd34 ‏(https://instagram.com/hd34)، هاتف ‎+17633422732‎ و‎+447576061496‎.",
+compliance:"هذا المختبر تعليمي فقط: لا يصدر تصميم شبكة ولا إعدادات حماية ولا موافقة ربط. النماذج مبسّطة وموسومة؛ أي قرار حقيقي يحتاج دراسة هندسية معتمدة وموافقة مشغّل الشبكة.",
+howto:"طريقة الاستخدام: عدّل مدخلات الأقسام ١–٧ فتتحدث لوحة المؤشرات الـ١٤ والرسوم فوراً؛ أو الصق CSV صارماً في القسم ٨ (hour,load_kW[,pv_kW] بـ٢٤ صفاً) واضغط «تحليل وتطبيق CSV». صدّر النتائج CSV/JSON من اللوحة، وبدّل اللغة من الزر أعلى الصفحة.",
+invalid:"بعض المدخلات غير صالحة الآن، فلا أستطيع إعطاء قيمة موثوقة لهذا الجزء. صحّح الحقول المذكورة في رسالة الخطأ الحمراء بالقسم المعني."},
+en:{welcome:"Hello! I am Sabouna AI. Ask me about your current values in this lab — peak, renewable fraction, battery, SAIDI, NPV — or how to use it; general questions go to the Sabouna service.",
+thinking:"Sabouna is thinking…",unavailable:"Sorry, the Sabouna service is unavailable right now. Questions about this lab and your current values I answer locally at once.",
+chips:["What are my current values?","Explain dispatch and battery","What are my SAIDI and NPV?","How do I import CSV?"],
+identity:"I am Sabouna AI, this lab's assistant. This lab was made by Developer Mortada (المطور مرتضى) under MURTAZA ENGINEERING & TECHNOLOGY LABS.",
+contact:"Contact Developer Mortada: Instagram @hd34 (https://instagram.com/hd34), phone +17633422732 and +447576061496.",
+compliance:"This lab is educational only: it does not issue grid designs, protection settings or interconnection approval. Models are simplified and labelled; any real decision needs a certified engineering study and the grid operator's approval.",
+howto:"How to use: edit inputs in sections 1–7 and the 14-indicator dashboard and charts update instantly; or paste strict CSV in section 8 (hour,load_kW[,pv_kW], 24 rows) and press “Analyze & apply CSV”. Export CSV/JSON from the dashboard and toggle language with the top button.",
+invalid:"Some inputs are invalid right now, so I cannot give a trustworthy value for that part. Fix the fields named in the red error box in that section."}};
+function sabMsg(text,who){const box=$("sabMsgs");const div=document.createElement("div");
+ div.className="msg "+who;div.textContent=text;box.appendChild(div);
+ while(box.children.length>50)box.removeChild(box.children[0]);
+ box.scrollTop=box.scrollHeight;return div;}
+function sabHistoryPush(){for(const item of arguments)SAB.history.push(item);
+ if(SAB.history.length>50)SAB.history=SAB.history.slice(-50);}
+function mFmt(k){const v=last&&last.metrics?last.metrics[k]:undefined;const r=R[k];
+ return (v===undefined||v===null||!Number.isFinite(v))?"—":fmt(v,r?r[3]:2)+(r&&r[2]?" "+r[2]:"");}
+function sabLocal(q){
+ const s=" "+q.toLowerCase().trim()+" ";const ar=lang==="ar";const T=SAB_TEXT[lang];
+ const has=(...ws)=>ws.some(w=>s.includes(w));
+ const word=(...ws)=>ws.some(w=>new RegExp("\\b"+w+"\\b").test(s));
+ if(has("من انت","من أنت","اسمك","من صنعك","من طورك")||word("who are you","your name","who made you","who developed you"))return T.identity;
+ if(has("تواصل","انستغرام","انستقرام","رقم الهاتف","رقمك")||word("contact","instagram","phone number"))return T.contact;
+ if(has("موافقة ربط","إعدادات حماية","اعدادات حماية","تصميم شبكة حقيقي","اعتماد")||has("certif")||word("interconnection approval","protection settings","compliance approval"))return T.compliance;
+ if(has("كيف استخدم","كيف أستخدم","طريقة الاستخدام","شلون استخدم")||word("how to use","how do i use","instructions"))return T.howto;
+ if(word("csv")||has("استورد","استيراد ملف"))return ar?
+  "CSV الصارم (القسم ٨): ترويسة hour,load_kW أو hour,load_kW,pv_kW بـ٢٤ صفاً ساعات ٠–٢٣ كاملة مرتبة، أو timestamp,load_kW[,pv_kW] بطوابع ISO ساعية متتالية. بلا فراغات زائدة ولا صيغ ولا أسطر فارغة؛ الرفض بأرقام الأسطر. المصدر الحالي: "+sourceText()+".":
+  "Strict CSV (section 8): header hour,load_kW or hour,load_kW,pv_kW with 24 rows, hours 0–23 complete and in order, or timestamp,load_kW[,pv_kW] with consecutive hourly ISO timestamps. No stray spaces, formulas or blank lines; rejection lists line numbers. Current source: "+sourceText()+".";
+ if(has("كيف أصدّر","كيف اصدّر","كيف أصدر","كيف اصدر","أصدّر النتائج","اصدّر النتائج","تصدير النتائج")||word("export results","export the results","how do i export"))
+  return ar?"من لوحة التحكم أعلى الصفحة: «تصدير النتائج CSV» أو «تصدير JSON» (مصدر موسوم لكل صف)، و«تصدير الإرسال الساعي CSV» للجدول الساعي الكامل من القسم ٢.":
+   "From the dashboard at the top: Export results CSV or Export JSON (labelled source per row), and Export hourly dispatch CSV for the full hourly table in section 2.";
+ if(!last)return T.invalid;
+ if(has("قيمي الحالية","القيم الحالية","لوحة التحكم","المؤشرات")||word("current values","my values","dashboard","indicators")){
+  const parts=[];
+  const seg=(valid,keys)=>{if(valid)for(const k of keys)parts.push(rLabel(k)+" "+mFmt(k));};
+  seg(last.valid.m1,["peak","energy","loadFactor"]);
+  seg(last.valid.m2,["renFrac","selfSuff","unmet","curtailed","cycles","dieselL","co2"]);
+  seg(last.valid.m3,["shaved"]);seg(last.valid.m4,["dfSs"]);
+  seg(last.valid.m6,["saidi"]);seg(last.valid.m7,["npv"]);
+  if(!parts.length)return T.invalid;
+  const omitted=["m1","m2","m3","m4","m6","m7"].some(k=>!last.valid[k]);
+  return (ar?"قيمك الحالية (المصدر: ":"Your current values (source: ")+sourceText()+"): "+
+   parts.join(ar?"، ":", ")+"."+
+   (omitted?(ar?" بعض الأقسام غير صالحة الآن فقيمها محذوفة — صحّح الحقول في رسائل الخطأ الحمراء.":
+    " Some sections are invalid right now, so their values are omitted — fix the fields in the red error boxes."):"");}
+ if(has("إرسال","ارسال","بطارية","اكتفاء","متجدد","تقليص","ديزل","جزيرة")||word("dispatch","battery","self-sufficiency","renewable fraction","curtailment","diesel","islanded","soc"))
+  return last.valid.m2?(ar?
+   "الإرسال بقواعد أولوية تعليمية مبسّطة (ليس EMS/OPF): المتجدد أولاً، الفائض يشحن البطارية ثم يُصدَّر ثم يُقلَّص، والعجز: بطارية ثم شبكة ثم ديزل. الآن: شمسي "+mFmt("pvEnergy")+"، رياح "+mFmt("windEnergy")+"، كسر متجدد "+mFmt("renFrac")+"، اكتفاء ذاتي "+mFmt("selfSuff")+"، شحن "+mFmt("battChE")+"، تفريغ "+mFmt("battDisE")+"، دورات "+mFmt("cycles")+"، SOC نهائي "+mFmt("socEnd")+"، استيراد "+mFmt("gridImpE")+"، تصدير "+mFmt("gridExpE")+"، مقلَّص "+mFmt("curtailed")+"، غير ملبّى "+mFmt("unmet")+".":
+   "Dispatch is simplified educational priority rules (not EMS/OPF): renewables first; surplus charges the battery, then exports, then curtails; deficit: battery, grid, diesel. Now: PV "+mFmt("pvEnergy")+", wind "+mFmt("windEnergy")+", renewable fraction "+mFmt("renFrac")+", self-sufficiency "+mFmt("selfSuff")+", charged "+mFmt("battChE")+", discharged "+mFmt("battDisE")+", cycles "+mFmt("cycles")+", final SOC "+mFmt("socEnd")+", import "+mFmt("gridImpE")+", export "+mFmt("gridExpE")+", curtailed "+mFmt("curtailed")+", unmet "+mFmt("unmet")+"."):T.invalid;
+ if(has("استجابة للطلب","حلاقة","ذروة محلوقة","تعريفة الطلب")||word("demand response","peak shaving","shaved","demand charge"))
+  return last.valid.m3?(ar?
+   "الاستجابة للطلب: نُقل "+mFmt("shifted")+" من نافذة الذروة إلى الوادي، الذروة من "+mFmt("peakBefore")+" إلى "+mFmt("peakAfter")+" (محلوقة "+mFmt("shaved")+"), التوفير "+mFmt("saveMonth")+" شهرياً و"+mFmt("saveYear")+" سنوياً بتعريفتك.":
+   "Demand response: "+mFmt("shifted")+" shifted from peak to valley window, peak "+mFmt("peakBefore")+" → "+mFmt("peakAfter")+" (shaved "+mFmt("shaved")+"), saving "+mFmt("saveMonth")+"/month and "+mFmt("saveYear")+"/yr at your tariff."):T.invalid;
+ if(has("تردد","انحدار","قصور","حضيض")||word("frequency","droop","inertia","rocof","nadir"))
+  return last.valid.m4?(ar?
+   "تقدير تردد تعليمي مبسّط (ليس محاكاة ديناميكية): Δf المستقر "+mFmt("dfSs")+"، RoCoF الابتدائي "+mFmt("rocof")+"، الحضيض التقديري "+mFmt("nadir")+"، التردد المستقر "+mFmt("fSs")+"، وقدرة مستجيبة مطلوبة لحدّك "+mFmt("respReq")+".":
+   "Simplified educational frequency estimate (not dynamic simulation): steady-state Δf "+mFmt("dfSs")+", initial RoCoF "+mFmt("rocof")+", estimated nadir "+mFmt("nadir")+", steady frequency "+mFmt("fSs")+", responsive capacity required for your limit "+mFmt("respReq")+"."):T.invalid;
+ if(has("مغذّي","مغذي","استضافة","ارتفاع الجهد","تدفق عكسي")||word("feeder","hosting capacity","voltage rise","reverse power"))
+  return last.valid.m5?(ar?
+   "المغذّي (تقريب خطي مبسّط، ليس تدفق قدرة): ارتفاع الجهد "+mFmt("dVPct")+" ("+mFmt("dV")+"), سعة الاستضافة "+mFmt("hosting")+" يحدّها "+t(last.limiting)+"، التحميل الحراري "+mFmt("thermalLoad")+"، خسائر I²R "+mFmt("losses")+"، تدفق عكسي: "+(last.reverse?t("yes"):t("no"))+".":
+   "Feeder (simplified linear approximation, not power flow): voltage rise "+mFmt("dVPct")+" ("+mFmt("dV")+"), hosting capacity "+mFmt("hosting")+" limited by the "+t(last.limiting)+", thermal loading "+mFmt("thermalLoad")+", I²R losses "+mFmt("losses")+", reverse flow: "+(last.reverse?t("yes"):t("no"))+"."):T.invalid;
+ const wantsRel=has("موثوقية","انقطاع")||word("saidi","saifi","caidi","reliability","ens");
+ const wantsEcon=has("اقتصاد","استرداد","كلفة الطاقة")||word("npv","lcoe","payback","economics","capex");
+ if(wantsRel&&wantsEcon){
+  const relPart=last.valid.m6?(ar?"الموثوقية: SAIDI ":"Reliability: SAIDI ")+mFmt("saidi")+"، SAIFI "+mFmt("saifi")+"، CAIDI "+mFmt("caidi")+"، ENS "+mFmt("ens")+".":T.invalid;
+  const econPart=last.valid.m7?(ar?"الاقتصاد المبسّط: NPV ":"Simplified economics: NPV ")+mFmt("npv")+(ar?"، تدفق سنوي ":", annual cash flow ")+mFmt("cashFlow")+(ar?"، استرداد بسيط ":", simple payback ")+mFmt("payback")+"، LCOE-lite "+mFmt("lcoe")+".":T.invalid;
+  return relPart+" "+econPart;}
+ if(wantsRel)
+  return last.valid.m6?(ar?
+   "الموثوقية من أحداثك: SAIDI "+mFmt("saidi")+"، SAIFI "+mFmt("saifi")+"، CAIDI "+mFmt("caidi")+"، ENS "+mFmt("ens")+"، التوافر التقريبي "+mFmt("availability")+".":
+   "Reliability from your events: SAIDI "+mFmt("saidi")+", SAIFI "+mFmt("saifi")+", CAIDI "+mFmt("caidi")+", ENS "+mFmt("ens")+", approx. availability "+mFmt("availability")+"."):T.invalid;
+ if(wantsEcon)
+  return last.valid.m7?(ar?
+   "الاقتصاد المبسّط (يوم ×٣٦٥، بلا ضرائب/استبدال/تدهور): تدفق سنوي "+mFmt("cashFlow")+"، NPV "+mFmt("npv")+"، استرداد بسيط "+mFmt("payback")+"، LCOE-lite "+mFmt("lcoe")+".":
+   "Simplified economics (day ×365, no taxes/replacement/degradation): annual cash flow "+mFmt("cashFlow")+", NPV "+mFmt("npv")+", simple payback "+mFmt("payback")+", LCOE-lite "+mFmt("lcoe")+"."):T.invalid;
+ if(has("عامل الحمل","ملف الحمل","ذروة الحمل","كم الذروة","ما الذروة","ذروتي","what's my peak","what is my peak","my peak")||word("load factor","load profile","peak load"))
+  return last.valid.m1?(ar?
+   "ملف الحمل (المصدر: "+sourceText()+"): ذروة "+mFmt("peak")+" عند الساعة "+mFmt("peakHour")+"، متوسط "+mFmt("avgLoad")+"، طاقة "+mFmt("energy")+"، عامل حمل "+mFmt("loadFactor")+".":
+   "Load profile (source: "+sourceText()+"): peak "+mFmt("peak")+" at hour "+mFmt("peakHour")+", average "+mFmt("avgLoad")+", energy "+mFmt("energy")+", load factor "+mFmt("loadFactor")+"."):T.invalid;
+ return null;}
+function sabAsk(q){
+ q=String(q||"").trim(); if(!q)return false;
+ const local=sabLocal(q);
+ if(local){sabMsg(q,"user");sabMsg(local,"bot");
+  sabHistoryPush({role:"user",content:q},{role:"assistant",content:local});return true;}
+ if(SAB.busy)return false;
+ sabMsg(q,"user");
+ return sabAskRemote(q);}
+async function sabAskRemote(q){
+ SAB.busy=true;const think=sabMsg(SAB_TEXT[lang].thinking,"bot");
+ let timer=null,signal;
+ try{
+  if(typeof AbortController==="function"){const ctrl=new AbortController();signal=ctrl.signal;
+   timer=setTimeout(()=>ctrl.abort(),20000);}
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",
+   headers:{"Content-Type":"application/json"},signal:signal,
+   body:JSON.stringify({message:q,project:"LAB 63 — Smart Grid & Microgrid Engineering Lab",lang:lang,history:SAB.history.slice(-10)})});
+  let data=null;try{data=await res.json();}catch(e){}
+  if(res.ok&&data&&typeof data.reply==="string"&&data.reply){think.textContent=data.reply;
+   sabHistoryPush({role:"user",content:q},{role:"assistant",content:data.reply});}
+  else think.textContent=SAB_TEXT[lang].unavailable;
+ }catch(e){think.textContent=SAB_TEXT[lang].unavailable;}
+ if(timer)clearTimeout(timer);
+ SAB.busy=false;const box=$("sabMsgs");box.scrollTop=box.scrollHeight;return true;}
+function buildChips(){const box=$("sabChips");box.innerHTML="";
+ for(const c of SAB_TEXT[lang].chips){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+  b.addEventListener("click",()=>sabAsk(c));box.appendChild(b);}}
+/* --- Language --- */
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=t("docTitle");
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(I18N[lang][k])el.textContent=I18N[lang][k];});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").placeholder=t("sabPlaceholder");
+ $("sabFab").setAttribute("aria-label",t("sabName"));
+ $("sabPanel").setAttribute("aria-label",t("sabName"));
+ $("sabClose").setAttribute("aria-label",lang==="ar"?"إغلاق":"Close");
+ $("sabInput").setAttribute("aria-label",t("sabInputLabel"));
+ const hero=$("heroCanvas");if(hero)hero.setAttribute("aria-label",t("ariaHero"));
+ const ch1=$("chartProfile");if(ch1)ch1.setAttribute("aria-label",t("ariaChart1"));
+ const ch2=$("chartSoc");if(ch2)ch2.setAttribute("aria-label",t("ariaChart2"));
+ buildChips();renderLog();renderCsvState();computeAll();
+ if(SAB.welcomed&&$("sabMsgs").children.length===1)$("sabMsgs").children[0].textContent=SAB_TEXT[lang].welcome;}
+/* --- Init & events --- */
+function init(){
+ document.querySelectorAll("input,select").forEach(el=>{
+  if(el.id==="csvFile"||el.id==="sabInput")return;
+  el.addEventListener("input",()=>{if(el.id==="islanded")addLog(el.checked?"logIslandOn":"logIslandOff");computeAll();});});
+ $("csvText").addEventListener("input",()=>{pendingSample=false;});
+ $("csvAnalyze").addEventListener("click",analyzeCsv);
+ $("csvSample").addEventListener("click",loadSample);
+ $("csvReset").addEventListener("click",resetCsv);
+ $("csvFileBtn").addEventListener("click",()=>$("csvFile").click());
+ $("csvFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  if(f.size>1048576){csvStatusState={key:"csvTooBig",params:{}};csvErrorState=null;renderCsvState();addLog("logCsvBad");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{$("csvText").value=String(reader.result||"");pendingSample=false;analyzeCsv();};
+  reader.onerror=()=>{csvStatusState={key:"csvFileErr",params:{}};renderCsvState();};
+  reader.readAsText(f);});
+ $("expCsv").addEventListener("click",()=>exportResults("csv"));
+ $("expJson").addEventListener("click",()=>exportResults("json"));
+ $("expHourly").addEventListener("click",exportHourly);
+ $("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();});
+ const fab=$("sabFab"),panel=$("sabPanel");
+ fab.addEventListener("click",()=>{const open=panel.classList.toggle("open");
+  fab.setAttribute("aria-expanded",open?"true":"false");
+  if(open){if(!SAB.welcomed){sabMsg(SAB_TEXT[lang].welcome,"bot");SAB.welcomed=true;}$("sabInput").focus();}
+  else fab.focus();});
+ const closePanel=()=>{panel.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus();};
+ $("sabClose").addEventListener("click",closePanel);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))closePanel();});
+ $("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;if(sabAsk(v)!==false)$("sabInput").value="";});
+ const pupils=document.querySelectorAll(".sab-fab .pupil");
+ const movePupils=(cx,cy)=>{const r=fab.getBoundingClientRect();
+  const dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+  const d=Math.hypot(dx,dy)||1,m=Math.min(3,d/40);
+  pupils.forEach(p=>{p.style.transform="translate("+(dx/d*m)+"px,"+(dy/d*m)+"px)";});};
+ document.addEventListener("pointermove",e=>movePupils(e.clientX,e.clientY),{passive:true});
+ const touchPupils=e=>{const tc=e.touches&&e.touches[0];if(tc)movePupils(tc.clientX,tc.clientY);};
+ document.addEventListener("touchstart",touchPupils,{passive:true});
+ document.addEventListener("touchmove",touchPupils,{passive:true});
+ let resizeTimer=null;
+ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(last)drawCharts(last);},120);});
+ addLog("logInit");applyLang();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+</script>
+<script>
+"use strict";
+/* MORTADA ANIMATION SYSTEM v2 — hero smart-grid scene + glow + scroll + tilt.
+   Content is visible by default; reduced motion gets one static frame. */
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const scrollBar=document.getElementById("mzScroll"),glow=document.getElementById("mzGlow");
+ let glowX=innerWidth/2,glowY=innerHeight/3,tx=glowX,ty=glowY;
+ addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+ function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;
+  if(scrollBar)scrollBar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";}
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+ if(matchMedia&&matchMedia("(pointer:fine)").matches&&!reduced){
+  let tiltEl=null;
+  document.addEventListener("pointermove",e=>{
+   const card=e.target&&e.target.closest?e.target.closest(".card,.kpi"):null;
+   if(tiltEl&&tiltEl!==card){tiltEl.style.transform="";tiltEl=null;}
+   if(!card)return;
+   tiltEl=card;
+   const r=card.getBoundingClientRect();if(!r.width||!r.height)return;
+   const deg=r.width>700?1.2:3;
+   const px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+   card.style.transform="perspective(900px) rotateY("+(px*deg)+"deg) rotateX("+(-py*deg)+"deg)";},{passive:true});
+  document.addEventListener("pointerout",e=>{
+   if(tiltEl&&(!e.relatedTarget||!tiltEl.contains(e.relatedTarget))){
+    tiltEl.style.transform="";tiltEl=null;}},{passive:true});}
+ const canvas=document.getElementById("heroCanvas");if(!canvas)return;
+ const ctx=canvas.getContext&&canvas.getContext("2d");if(!ctx)return;
+ const NODES=[{x:.14,y:.30,c:"#fbbf24",r:15},{x:.14,y:.72,c:"#7dd3fc",r:13},{x:.50,y:.50,c:"#34d399",r:19},
+  {x:.86,y:.26,c:"#a78bfa",r:14},{x:.86,y:.74,c:"#f472b6",r:13},{x:.50,y:.14,c:"#7dd3fc",r:10},{x:.50,y:.88,c:"#fbbf24",r:10}];
+ const LINKS=[[0,2],[1,2],[2,3],[2,4],[5,2],[2,6],[0,5],[3,4]];
+ let W=0,H=0,onscreen=true,rafId=null,t0=performance.now();
+ function resize(){const dpr=Math.min(2,window.devicePixelRatio||1);
+  W=canvas.clientWidth||800;H=canvas.clientHeight||300;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ resize();let rt=null;addEventListener("resize",()=>{clearTimeout(rt);
+  rt=setTimeout(()=>{resize();if(reduced)frame(performance.now());},120);});
+ function isRunning(){return !document.hidden&&onscreen;}
+ function startLoop(){if(rafId===null&&!reduced&&isRunning())rafId=requestAnimationFrame(frame);}
+ function stopLoop(){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+ document.addEventListener("visibilitychange",()=>{if(isRunning())startLoop();else stopLoop();});
+ if(typeof IntersectionObserver==="function"){
+  new IntersectionObserver(entries=>{onscreen=entries[0].isIntersecting;
+   if(isRunning())startLoop();else stopLoop();},{threshold:0.02}).observe(canvas);}
+ function frame(now){rafId=null;
+  if(!reduced&&!isRunning())return; /* paused: no drawing, no periodic wake-up */
+  const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+  /* sine wave backdrop */
+  ctx.strokeStyle="rgba(125,211,252,.35)";ctx.lineWidth=2;ctx.beginPath();
+  for(let x=0;x<=W;x+=6){const y=H*0.5+Math.sin(x/W*Math.PI*4-t*2.2)*H*0.16;
+   if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+  ctx.strokeStyle="rgba(52,211,153,.22)";ctx.beginPath();
+  for(let x=0;x<=W;x+=6){const y=H*0.5+Math.sin(x/W*Math.PI*4-t*2.2+Math.PI)*H*0.16;
+   if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+  const pts=NODES.map((n,i)=>({x:n.x*W+Math.sin(t*0.9+i*1.7)*7,y:n.y*H+Math.cos(t*1.1+i*2.3)*6,c:n.c,r:n.r}));
+  for(const[a,b]of LINKS){ctx.strokeStyle="rgba(167,139,250,.4)";ctx.lineWidth=1.6;ctx.beginPath();
+   ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke();
+   const p=((t*0.35+(a*7+b)/13)%1+1)%1;
+   const px=pts[a].x+(pts[b].x-pts[a].x)*p,py=pts[a].y+(pts[b].y-pts[a].y)*p;
+   ctx.fillStyle="#e8f3ff";ctx.beginPath();ctx.arc(px,py,3.2,0,7);ctx.fill();
+   ctx.fillStyle="rgba(125,211,252,.35)";ctx.beginPath();ctx.arc(px,py,8,0,7);ctx.fill();}
+  pts.forEach((p,i)=>{const pulse=1+Math.sin(t*2.4+i)*0.14;
+   const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2.6*pulse);
+   g.addColorStop(0,p.c);g.addColorStop(1,"rgba(0,0,0,0)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.6*pulse,0,7);ctx.fill();
+   ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r*0.55*pulse,0,7);ctx.fill();
+   ctx.strokeStyle="rgba(232,243,255,.75)";ctx.lineWidth=1.4;ctx.beginPath();
+   ctx.arc(p.x,p.y,p.r*pulse,t*0.8+i,t*0.8+i+4.2);ctx.stroke();});
+  /* lightning bolt at hub */
+  const hub=pts[2];ctx.fillStyle="#fde68a";ctx.beginPath();
+  ctx.moveTo(hub.x+4,hub.y-15);ctx.lineTo(hub.x-7,hub.y+3);ctx.lineTo(hub.x-1,hub.y+3);
+  ctx.lineTo(hub.x-4,hub.y+15);ctx.lineTo(hub.x+8,hub.y-3);ctx.lineTo(hub.x+1,hub.y-3);ctx.closePath();ctx.fill();
+  if(glow&&!reduced){glowX+=(tx-glowX)*0.08;glowY+=(ty-glowY)*0.08;
+   glow.style.left=glowX+"px";glow.style.top=glowY+"px";}
+  if(!reduced)startLoop();}
+ if(reduced)frame(performance.now());else startLoop();
+})();
+</script>
+</body>
+</html>
